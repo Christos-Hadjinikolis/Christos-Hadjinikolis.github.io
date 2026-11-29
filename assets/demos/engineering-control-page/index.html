@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Commerce Data · Illustrative Engineering Control Page</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div><p class="eyebrow">A SHARED MAP OF THE SYSTEM</p><h1>Commerce <span>Control</span></h1><p class="subtitle">Architecture, ownership and operational context. In one place.</p></div>
+    <span class="demo-badge">FICTIONAL DEMO</span>
+  </header>
+  <div class="toolbar">
+    <div class="mode" role="group" aria-label="Architecture pattern">
+      <button type="button" data-mode="lambda" aria-pressed="true">Lambda</button>
+      <button type="button" data-mode="kappa" aria-pressed="false">Kappa</button>
+    </div>
+    <label class="scenario-label">Scenario <select id="scenario"><option value="healthy">Healthy system</option><option value="stream">Streaming job fails</option><option value="batch">Batch output is late</option></select></label>
+    <label class="telemetry-label"><input type="checkbox" id="telemetry" checked> Telemetry connected</label>
+  </div>
+  <div class="summary" aria-live="polite"><span id="health-summary">No active alerts</span><span id="freshness">Simulated snapshot · 10:04 UTC</span></div>
+  <section class="map-card" aria-labelledby="map-heading">
+    <div class="section-heading"><div><p class="eyebrow">01 / SYSTEM MAP</p><h2 id="map-heading">Two paths. One customer view.</h2></div><span class="map-hint">Select a component</span></div>
+    <div id="map" aria-label="Fictional commerce data architecture"></div>
+    <div class="legend"><span><i class="key streaming"></i>Streaming path</span><span><i class="key batch"></i>Batch / stored data</span><span><i class="key risk"></i>Potential impact</span><span><i class="key failure"></i>Observed failure</span><span class="legend-note">Flows show topology, not measured traffic.</span></div>
+  </section>
+  <div class="information-grid">
+    <section class="detail-card" aria-labelledby="detail-title">
+      <p class="eyebrow">02 / COMPONENT CONTEXT</p>
+      <div class="detail-title-row"><h2 id="detail-title">Order normaliser</h2><span id="detail-status" class="status-tag">Running</span></div>
+      <p id="detail-purpose"></p>
+      <dl id="detail-facts"></dl>
+      <p class="evidence" id="detail-evidence"></p>
+    </section>
+    <section class="schedule-card" aria-labelledby="schedule-heading">
+      <p class="eyebrow">03 / SCHEDULE &amp; FRESHNESS</p><h2 id="schedule-heading">What happens next?</h2>
+      <div id="schedule"></div>
+      <p class="small-note">Successful compute, published output and customer-visible freshness are separate signals.</p>
+    </section>
+  </div>
+  <section class="question-card" aria-labelledby="questions-heading">
+    <div class="section-heading"><div><p class="eyebrow">04 / QUESTIONS THE MAP CAN ROUTE</p><h2 id="questions-heading">Follow the evidence.</h2></div><span class="demo-badge">CURATED ANSWERS</span></div>
+    <label class="sr-only" for="question">Example investigation</label>
+    <select id="question"><option value="lineage">Where does the customer total come from?</option><option value="business">Why might the live total change later?</option><option value="impact">What is affected by this incident?</option></select>
+    <div id="answer" aria-live="polite"></div>
+  </section>
+  <footer><strong>Illustrative data only.</strong> No production connections, real company topology or live AI. All names, rules, times and source references are fictional.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.ec-draft-note{border-left:4px solid #d69b45;background:rgba(214,155,69,.1);padding:1rem 1.3rem;margin:0 0 2rem;font-size:.9em;line-height:1.6}
+.ec-art-slot{border:1px dashed #6e969a;border-radius:12px;padding:1.6rem 1.8rem;margin:2.4rem 0;background:rgba(79,155,162,.07);text-align:left}
+.ec-art-slot__label{font-size:.8em;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#479caa}
+.ec-art-slot p{margin:.7rem 0!important;font-size:.95em}
+.ec-art-slot figcaption{font-style:italic;font-size:.85em;opacity:.8}
+.ec-demo-wrap{margin:2rem 0 .5rem;border-radius:14px;overflow:hidden;border:1px solid #34505e;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.ec-demo-frame{display:block;width:100%;height:1100px;border:0;background:#101b29}
+.ec-demo-caption{font-size:.82em;line-height:1.6}
+@media(max-width:736px){.ec-demo-frame{height:1500px}.ec-art-slot{padding:1.1rem}}
