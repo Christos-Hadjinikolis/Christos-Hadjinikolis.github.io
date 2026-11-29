@@ -876,6 +876,14 @@
 		width: 100%;
 	}
 
+	.section-shell--portfolio .portfolio-grid .item .portfolio-diagram {
+		background: #101c33;
+	}
+
+	.section-shell--portfolio .portfolio-grid .item .portfolio-diagram img {
+		object-fit: contain;
+	}
+
 	.section-shell--portfolio .portfolio-grid .item header {
 		flex: 1 1 auto;
 	}

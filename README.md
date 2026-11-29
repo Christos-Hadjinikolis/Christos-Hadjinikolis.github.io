@@ -67,6 +67,10 @@ make clean
 make install-hooks
 ```
 
+`make audit` also checks the built portfolio for missing local images and
+destinations, descriptive image alt text, and lazy loading. It checks generated
+files locally; external destinations and deployment need separate verification.
+
 ## Social Publishing
 
 The repository includes a small social publishing scaffold under `scripts/social/`.
