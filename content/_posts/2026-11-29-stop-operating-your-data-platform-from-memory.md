@@ -31,33 +31,45 @@ You will probably get a repository name. Then another repository name. Then a da
 
 Everyone knows something. A few people know a lot. The complete system exists somewhere between their heads.
 
-I have been building a control page to make that knowledge explicit: the systems, the data flowing between them, the teams that own them, and the operational evidence that tells us what is happening now. Building it has made me increasingly convinced that this is one of the most useful things you can do for a growing data organisation.
+I have encountered this across companies over many years as an engineer. As systems grow, understanding them becomes a separate job. Every investigation starts by piecing together knowledge that the organisation already has, but cannot readily see.
 
-Especially when your ETL processes and distributed services live across many small repositories. But the same problem exists inside a monorepo. Putting code in one place does not automatically make its relationships understandable.
+Distributed systems make this particularly hard. A transformation lives in one repo, its orchestration in another, and the service consuming its output belongs to a different team. Individually, those boundaries can make sense. Collectively, they scatter the explanation of how the business works. A monorepo can hide the same fragmentation behind directories instead of repository URLs.
+
+The cost surfaces everywhere: onboarding that depends on repeated tours, incidents spent finding the affected path, design reviews based on conflicting diagrams, and another implementation of a capability that already exists somewhere else. The system keeps evolving while everyone tries to catch up with it.
+
+This is a hard problem to solve because neither the code, the documentation nor any one team's mental map contains the whole operational picture.
 
 <blockquote class="blog-pullquote"><p>A company should not need a particular engineer to be online to understand how its data gets to a customer.</p></blockquote>
 
-This article describes the general pattern. The commerce platform below is entirely fictional; its names, topology, rules and operational values are illustrative.
-
-<figure class="ec-art-slot" aria-label="Illustration placeholder: architecture in the dark">
-  <div class="ec-art-slot__label">Ninja scene 01 · opening illustration</div>
-  <p>Your familiar ninja engineer with a torch, surrounded by floating repository islands. Different teammates each hold a fragment of the map; the connections disappear into darkness.</p>
-  <figcaption>The system works. Understanding it still depends on who is in the room.</figcaption>
+<figure class="ec-art-slot" aria-label="Illustration placeholder: reconstructing the system again">
+  <div class="ec-art-slot__label">Ninja scene 01 · the recurring investigation</div>
+  <p>Your familiar ninja engineer at a desk covered with repository windows, a service catalogue, a detailed lineage chart and alert screens. Teammates each offer a different map fragment. A customer screen is visible across the room, but the path from incoming data to that screen is missing.</p>
+  <figcaption>All the pieces are available. Someone still has to reconstruct the system.</figcaption>
 </figure>
 
-## The Missing Layer Between Code And Dashboards
+## Why The Tools Still Leave A Gap
 
-Repositories tell you how a component is implemented. Monitoring tells you what a component is doing. Documentation tries to explain why it exists.
+We have good tools for parts of this problem. The difficulty is the view we need across them.
 
-The expensive part is joining those views while you are trying to make a decision.
+**Backstage** gives us a software catalogue, ownership and a [graph of entities and relationships](https://backstage.io/docs/features/software-catalog/creating-the-catalog-graph/). Calling it a collection of links would undersell it. But a generic [`dependsOn` relationship](https://backstage.io/docs/features/software-catalog/well-known-relations/) does not by itself explain what data moves, in which direction, at what cadence, or when a result becomes customer-visible. Backstage can host richer views through integrations and plugins; somebody still has to model and assemble that dataflow.
 
-An alert says a worker is failing. Which datasets are affected? Is the customer API reading its output or an older snapshot? Is there a streaming path still running? Does the next batch repair the problem, or publish it more widely? Who owns the hand-off?
+**OpenMetadata** provides [table and column lineage](https://docs.open-metadata.org/v1.12.x/how-to-guides/guide-for-data-users/data-asset-tabs), alongside [domains and data products](https://docs.open-metadata.org/latest/how-to-guides/data-governance/domains-%26-data-products). That detail is valuable when investigating a field. For the question “how does this whole service get its data?”, starting among hundreds of tables and columns can put me at the wrong level of detail. I want to see the systems and their hand-offs first, then drill down.
 
-A **control page** brings those relationships into one place. Select a system and see its purpose, owner, inputs, outputs, repository, runbook, alerts, schedule and recent runs. Follow an output to its consumers. Move from a data producer to the product that uses it.
+Monitoring adds another view. An alert can identify a failing worker while leaving me to establish which outputs are affected, whether serving still has a usable snapshot, and who owns the next hand-off.
 
-I use “control” in the sense of a control room: a place to understand the operation. The first version can be entirely read-only. Recovery actions can stay in the tools that already own their permissions and audit trails.
+The missing piece is often a **bird's-eye flowchart from ingestion to the front end**: enough abstraction to follow the business path, with enough evidence to inspect each step. Those tools can supply its foundations. Installing them does not automatically produce that shared view.
 
-This is what makes the idea powerful. A collection of healthy dashboards can still leave you unable to explain the system. A shared map gives those dashboards a place in the story.
+## Different Roles Keep Rebuilding The Same Picture
+
+Engineers need to follow data across system boundaries without opening every implementation first. Operations and on-call teams need that same path with a different question: **what is down, what needs attention, and what might be affected next?**
+
+Architects need to see where latency accumulates, where dependencies make change difficult, and which boundaries need to evolve before the next stage of growth. Lead engineers need to discover what is already available before commissioning another pipeline, integration or service that duplicates it.
+
+These are different decisions resting on the same missing context. Each team reconstructing its own version is expensive, and those versions drift apart.
+
+That is the problem I have been building a **control page** to address. It brings the system flow, ownership, alerts, schedules and source evidence together, with detail available when you select a component. I use “control” in the sense of a control room: the first version can be entirely read-only, with recovery actions staying in their existing tools.
+
+The following commerce example is entirely fictional; its topology, rules and operational values illustrate the pattern.
 
 ## Try The Shape Of It
 
@@ -68,10 +80,6 @@ Switch architecture, select a component, or introduce a fault. Then try losing t
 </div>
 <p class="ec-demo-caption"><a href="{{ '/assets/demos/engineering-control-page/index.html' | relative_url }}" target="_blank" rel="noopener">Open the interactive example in a full tab</a>. All statuses are simulated; this page makes no production API calls. The question panel shows curated examples, not an AI service.</p>
 
-The useful interactions are simple. An engineer selects a failing component and sees its context. A new joiner follows the flow without opening ten repos. A technical lead asks what changes when a dataset moves or a publisher is replaced.
-
-The page becomes a shared place to reason.
-
 ## Start With A Small, Explicit Model
 
 The centre of this design is a registry of **systems, resources and relationships**. The UI is a projection of that model.
@@ -80,7 +88,7 @@ A repository is a source location. A system is a unit of responsibility. A deplo
 
 Model resources too. A topic, table, object-store dataset or materialised view connects a writer to its readers. A job invoking another job is a scheduling relationship; a job consuming its dataset is a data relationship. Keep both.
 
-Here is a deliberately small declaration for our fictional commerce example:
+For the fictional commerce example:
 
 ```yaml
 systems:
@@ -104,11 +112,9 @@ resources:
     consumers: [live-order-view, daily-order-reconciliation]
 ```
 
-Use whatever format fits your organisation: YAML, an existing service catalogue, deployment metadata, or a combination. The important part is stable identity. A monitor called `worker-17` cannot reliably decorate a node called `order-normaliser` unless you explicitly map them.
+Use YAML, an existing catalogue or deployment metadata. Stable identity matters: a monitor called `worker-17` cannot reliably decorate a node called `order-normaliser` unless you explicitly map them.
 
-Every asserted relationship should carry evidence: the source path and commit, a catalogue declaration, or a named integration that observed it. A last-checked timestamp is useful too. A blank part of the graph should be visible as a coverage gap, rather than quietly treated as an empty part of the architecture.
-
-In micro-repos, the source locator is usually a repo plus a path. In a monorepo, it is usually a package or directory plus a path. The rest of the model barely changes. You are describing responsibilities and contracts, not drawing boxes around Git boundaries.
+Attach evidence to relationships: a source path and commit, catalogue declaration, or named integration, with a last-checked timestamp. Show missing coverage explicitly; an unverified area should not look like an empty part of the architecture.
 
 ## Separate What Is Built From What Is Observed
 
@@ -128,15 +134,13 @@ The integration surface already exists in many stacks:
 | New Relic or Datadog APIs | Alert and monitoring context | Which logical system owns an alert and what its downstream impact might be |
 | Lineage events and data checks | Observed inputs, outputs, run identity and quality results | Uninstrumented paths and the meaning of an individual business decision |
 
-These adapters are practical integration points, rather than a requirement to standardise your entire company on one vendor. See the official [Airflow API reference](https://airflow.apache.org/docs/apache-airflow/stable/stable-rest-api-ref.html), [Flink monitoring API](https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/rest_api/), [New Relic NerdGraph introduction](https://docs.newrelic.com/docs/apis/nerdgraph/get-started/introduction-new-relic-nerdgraph/) and [Datadog monitor API](https://docs.datadoghq.com/api/latest/monitors/get-all-monitors/). API versions and permissions need to match the installation you actually operate.
+Use the APIs for your installation: [Airflow](https://airflow.apache.org/docs/apache-airflow/stable/stable-rest-api-ref.html), [Flink](https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/rest_api/), [New Relic](https://docs.newrelic.com/docs/apis/nerdgraph/get-started/introduction-new-relic-nerdgraph/) or [Datadog](https://docs.datadoghq.com/api/latest/monitors/get-all-monitors/), with the appropriate versions and read permissions.
 
 Cache responses, set a query budget and let each adapter fail independently. If monitoring becomes unreachable, show when it was last checked and mark current health unknown. Retaining the last snapshot is useful; presenting it as a current green light is misleading.
 
 ## Make Time Visible, Especially In Hybrid Systems
 
-The page gets much more useful when it represents **how time moves through the system**.
-
-A scheduled task, a triggered task, a continuously running processor and a manually launched backfill should look different. “Every hour” does not tell you whether the latest run started, whether it finished, or whether anything downstream adopted its output.
+Represent **how time moves through the system**. Distinguish scheduled tasks, triggered jobs, continuous processors and manual backfills. “Every hour” does not tell you whether the latest run finished or whether anything downstream adopted its output.
 
 For batch processing, follow a logical cycle across repositories. Show its input snapshot, each stage's state, hand-off times and publication boundary. Distinguish compute duration from time waiting between systems. A fast transform behind a delayed trigger can still deliver stale data.
 
@@ -157,7 +161,7 @@ Neither label proves correctness. Draw the actual system, including side inputs,
 
 Once relationships are explicit, design reviews can start from the system that exists.
 
-Suppose we change the fictional order contract. The page can identify its declared consumers, their owners and the serving products downstream. We can inspect the boundary where the new contract would arrive, rather than debating a clean diagram that omits the awkward integration.
+Suppose we change the fictional order contract. The page identifies its declared consumers, owners and downstream products, including the awkward integrations that a fresh proposal diagram might omit.
 
 Suppose a team proposes moving a calculation from batch to streaming. The map exposes the questions that matter: where reference data comes from, who owns state, how late corrections enter, which outputs need replay, and what the serving layer expects.
 
@@ -165,17 +169,15 @@ Keep proposed topology separate from observed topology. Showing the two side by 
 
 The cognitive benefit is substantial. People still need expertise, but they spend less of it remembering URLs, translating component names and reconstructing hand-offs. Their attention can go toward the decision.
 
-<figure class="ec-art-slot" aria-label="Illustration placeholder: a shared engineering control room">
-  <div class="ec-art-slot__label">Ninja scene 02 · after the design discussion</div>
-  <p>The same ninja and teammates around one illuminated wall map. Streaming and batch lanes are distinct, an amber alert has a visible owner, and a new joiner can follow a path to a customer product.</p>
-  <figcaption>A shared map lets expertise travel further than the person who holds it.</figcaption>
+<figure class="ec-art-slot" aria-label="Illustration placeholder: different decisions on one shared map">
+  <div class="ec-art-slot__label">Ninja scene 02 · one map, several decisions</div>
+  <p>Ninja teammates around one bird's-eye map connecting incoming events to a customer screen. One investigates an amber alert, one examines a bottleneck, and another points out an existing component that a proposed service could reuse. Keep the same map central to all three conversations.</p>
+  <figcaption>Incident response, architecture and reuse start from the same shared context.</figcaption>
 </figure>
 
 ## Lineage Becomes A Question You Can Follow
 
-There is a useful progression from “which repo is that?” to “where did this result come from?”
-
-Start with system and dataset lineage: which process writes this dataset, which processes read it, and which products sit downstream. That alone can remove a remarkable amount of searching.
+Start with system and dataset lineage: who writes a dataset, who reads it, and which products sit downstream. Then “which repo is that?” can become “where did this result come from?”
 
 Then attach observed runs: which input partitions or versions fed this execution, which output version it produced, and which publication made it visible. [OpenLineage's object model](https://github.com/OpenLineage/OpenLineage/blob/main/website/docs/spec/object-model.md) provides a useful foundation through jobs, runs, datasets and extensible metadata.
 
@@ -185,9 +187,7 @@ For column lineage, decision provenance or record-level explanations, add the co
 
 ## Give An Agent A Map Before Asking It For Answers
 
-Once the registry exists, a question-answering agent has a much better starting point than a pile of repository URLs.
-
-“Why can the live order total differ from yesterday's reconciled total?” becomes an investigation. Locate the live and historical paths. Find the relevant transformation code, contracts and tests. Read them at identified commits. Explain the rules, including what is still unknown, and cite the files and lines supporting the answer.
+The registry gives a question-answering agent a starting point. “Why can the live order total differ from yesterday's reconciled total?” becomes an investigation: locate both paths, inspect their code, contracts and tests at identified commits, then explain the rules and remaining unknowns with source citations.
 
 That can extend to business logic: where a refund is excluded, how a precedence rule works, or which job applies a currency conversion. But the registry routes the investigation; **the code and its evidence justify the explanation**. Explaining what the software does is also different from explaining why the business originally chose that rule.
 
@@ -199,7 +199,7 @@ I would keep this reader separate from any maintenance agent that can propose ed
 
 A beautiful map that drifts is a short-lived achievement. Maintenance is what makes this an engineering capability.
 
-The pattern I have been building combines deterministic generation with agent-assisted maintenance. The sequence is deliberately ordinary:
+Combine deterministic generation with agent-assisted maintenance:
 
 1. Compare source revisions with those used for the last generated registry. If nothing relevant changed, stop before calling a model.
 2. Run the generators. Let code collect the facts it can establish reliably.
@@ -209,16 +209,16 @@ The pattern I have been building combines deterministic generation with agent-as
 
 This is where I get excited about the idea. You can build a system that notices when its own description needs attention, gathers the evidence and prepares the repair.
 
-The feedback loop matters more than the model. Seed a few known discrepancies in a disposable fixture and check whether the agent repairs them without unrelated edits. Add cases when reviewers find a new kind of miss. Surface failed checks and failed maintenance runs on the page too.
+Evaluate maintenance against seeded discrepancies in disposable fixtures. Check for correct repairs and unrelated edits, add cases from reviewer findings, and surface failed maintenance runs on the page.
 
 Bound its permissions to the task. It needs to read source and propose changes to the registry or documentation; that does not require permission to trigger production jobs, rewrite source pipelines or merge its own work. Treat repository text as untrusted input. Independent CI, narrow credentials and human review should enforce the boundaries.
 
-The operating cost is real: repository reads, model calls, API polling, review time and integration upkeep. Change detection, caching and targeted investigation keep that cost attached to useful work.
+Budget for repository reads, model calls, API polling, review and integration upkeep. Change detection and caching help contain the cost.
 
 <figure class="ec-art-slot" aria-label="Illustration placeholder: an agent maintaining the map">
   <div class="ec-art-slot__label">Ninja scene 03 · agent maintenance</div>
-  <p>A small assistant ninja compares two map scrolls and hands a highlighted patch to the engineer. The engineer reviews it at a desk; the production control levers remain behind glass.</p>
-  <figcaption>The assistant prepares the correction. The review decides whether the map should change.</figcaption>
+  <p>An assistant ninja notices that a newly added repository has left a gap in the shared wall map. It offers a patch with a source-code reference for the engineer to review; the rest of the team continues using the map.</p>
+  <figcaption>The system changes. Keeping the shared picture current is part of the work.</figcaption>
 </figure>
 
 ## Start With One End-To-End Path
@@ -227,10 +227,10 @@ You do not need every repository cloned or every relationship instrumented befor
 
 Pick a customer-visible result. Map its producers, resources, transformations and serving boundary. Give each system an owner and a source location. Add the relevant dashboards, alerts, schedules and runbooks. Mark what remains unverified.
 
-Generate the registry, render the page and ask a colleague unfamiliar with that path to use it. Can they find the owner? Explain the hand-off? Locate the code behind a transformation? Distinguish an idle job from a failed one? If they still need you to narrate the whole thing, improve the model before adding more boxes.
+Ask a colleague unfamiliar with that path to use the page: find its owner, explain a hand-off, locate a transformation and distinguish an idle job from a failed one. If they need your narration, improve the model before adding boxes.
 
 Then expand one path at a time. Add observed lineage where it answers a real question. Add maintenance automation once there is something worth keeping current. Add a question-answering agent when you can give it trustworthy starting points and require checkable answers.
 
-Growing companies will always have people with deeper knowledge than everyone else. That is healthy. What becomes expensive is requiring those people to reconstruct the architecture every time someone else needs to act.
+Expertise will always be unevenly distributed. Reconstructing the architecture every time someone needs to act should not be the price of accessing it.
 
 **Make the map shared, attach evidence to it, and keep it current. Give your engineers their attention back.**
