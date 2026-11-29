@@ -25,27 +25,33 @@ palette and expressive eyes. Hand-drawn editorial illustration, restrained humou
 soft paper texture, simple shapes. Prepare a reusable full-body character on a transparent background.
 Avoid inventing a replacement likeness before the author supplies the reference.
 
-## Scene 01 — architecture in the dark
+## Scene 01 — reconstructing the system again
 
-Place at the first placeholder, after the opening thesis. Wide editorial scene, 16:9. The familiar
-ninja holds a small torch among floating repository islands and tangled cables fading into darkness.
-Three teammates each hold one fragment of a map; nobody has the whole picture. The mood is recognisable
-engineering frustration, not disaster. Generic abstract boxes only; no logos, real architecture, generated
-text or identifiable company information. Leave space for a typeset caption outside the image.
+Place after the opening pain and pull quote, before the tool discussion. Wide editorial scene, 16:9.
+The familiar ninja sits at a desk with several individually useful views: repository windows, a service
+catalogue, a dense field-level lineage chart, and alert screens. Teammates bring different map fragments.
+Incoming events appear at one edge of the room; a customer screen sits at the other. The missing visual
+element is the path joining them. Show recurring detective work and cognitive overload, rather than
+missing tools, incompetent colleagues or a dramatic outage. Abstract interfaces only, no vendor logos,
+real architecture or generated text. Leave space for a caption outside the image.
 
-## Scene 02 — a shared engineering control room
+## Scene 02 — different decisions on one shared map
 
 Place after “This Changes System Design Discussions”. Same characters and illustration language, 16:9.
-They stand together around one illuminated wall map with two abstract processing lanes and a single
-amber alert. The senior ninja points out a connection to a curious new joiner. Show shared understanding,
-not a heroic lone operator. Generic blocks, no copied company topology, no embedded labels or logos.
+One coherent wall map connects incoming events, processing stages, a serving boundary and a customer
+screen. A teammate investigates an amber alert, an architect examines a bottleneck, and a lead points
+out an existing component that makes a proposed duplicate unnecessary. These are different interactions
+with the same map, not separate dashboards or a triptych. Keep it simple enough to read as a scene.
+Show collective understanding, with no heroic lone operator, copied topology, labels or logos.
 
 ## Scene 03 — the agent maintains the map
 
-Place after “Let An Agent Help Keep The Map Honest”. Same ninja, seated reviewing a patch. A smaller
-assistant ninja compares two map scrolls and offers a highlighted correction. Production levers are
-visible behind a glass partition, out of the assistant's reach. Warm and slightly self-aware. No
-robot takeover imagery, vendor logos, real identifiers or text inside the illustration.
+Place after “Let An Agent Help Keep The Map Honest”. Return to the shared wall map. A new repository
+tile has appeared, leaving a missing connection. A smaller assistant ninja compares the source and
+map, then offers a highlighted patch with an abstract source-reference marker. The familiar ninja
+reviews it while teammates continue using the map. Emphasise continuity as the organisation grows;
+avoid a magical self-repair or autonomous production changes. No vendor logos, real identifiers or
+text inside the illustration.
 
 ## Replacing placeholders
 
