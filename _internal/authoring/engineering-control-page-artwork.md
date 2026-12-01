@@ -18,6 +18,16 @@ The standalone demonstration is `/assets/demos/engineering-control-page/index.ht
 Normal builds omit the unpublished article. The `draft` flag also keeps it out of the RSS feed
 when building with `--unpublished` for review.
 
+## Editorial emphasis for this revision
+
+The central payoff is reducing the repeated reconstruction of a distributed system behind a product.
+The walkthrough now connects monitoring responses to component badges, Airflow API reads to DAG
+schedule and trigger cards, and a read-only guide's tool calls to source-backed business-logic answers.
+The example has a “From API to screen” inspector, selectable DAG modes, an Airflow-only failed-run
+scenario, and a curated source-code investigation. These are synthetic fixtures, not live integrations.
+Keep promotional text grounded in those decisions rather than claiming measured savings or automatic
+root-cause analysis. The guide locates and explains code; it does not establish live run status.
+
 ## Reusable character
 
 Use the author's supplied ninja reference when available. Preserve its silhouette, mask, proportions,
@@ -39,9 +49,10 @@ real architecture or generated text. Leave space for a caption outside the image
 
 Place after “This Changes System Design Discussions”. Same characters and illustration language, 16:9.
 One coherent wall map connects incoming events, processing stages, a serving boundary and a customer
-screen. A teammate investigates an amber alert, an architect examines a bottleneck, and a lead points
-out an existing component that makes a proposed duplicate unnecessary. These are different interactions
-with the same map, not separate dashboards or a triptych. Keep it simple enough to read as a scene.
+screen. One teammate opens a component's alert card; another follows a small clock/trigger marker
+to its upstream job; a third receives a source-code reference from the assistant ninja. Show the
+flow remaining visible behind these details. These are different investigations grounded in the
+same map, not separate dashboards or a triptych. Keep it simple enough to read as a scene.
 Show collective understanding, with no heroic lone operator, copied topology, labels or logos.
 
 ## Scene 03 — the agent maintains the map
