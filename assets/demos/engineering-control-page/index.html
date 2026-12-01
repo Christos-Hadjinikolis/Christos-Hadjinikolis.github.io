@@ -21,11 +21,14 @@
     </div>
     <label class="scenario-label">Scenario <select id="scenario"><option value="healthy">Healthy system</option><option value="stream">Streaming job fails</option><option value="batch">Batch output is late</option><option value="dag">Airflow DAG fails</option></select></label>
     <label class="telemetry-label"><input type="checkbox" id="telemetry" checked> Telemetry connected</label>
+    <label class="motion-label"><input type="checkbox" id="animate" checked> Animate flows</label>
   </div>
   <div class="summary" aria-live="polite"><span id="health-summary">No active alerts</span><span id="freshness">Simulated snapshot · 10:04 UTC</span></div>
   <section class="map-card" aria-labelledby="map-heading">
-    <div class="section-heading"><div><p class="eyebrow">01 / SYSTEM MAP</p><h2 id="map-heading">Two paths. One customer view.</h2></div><span class="map-hint">Select a component</span></div>
+    <div class="section-heading"><div><p class="eyebrow">01 / SYSTEM MAP</p><h2 id="map-heading">Two paths. One customer view.</h2></div><span class="map-hint">Hover, focus or select a component</span></div>
     <div id="map" aria-label="Fictional commerce data architecture"></div>
+    <div id="map-hover" role="status" hidden></div>
+    <p class="map-explainer">Dots represent the configured streaming path; blocks represent batch transfers. An incident stops the illustrative motion on its affected path. This is a simulation, not measured traffic.</p>
     <div class="legend"><span><i class="key streaming"></i>Streaming path</span><span><i class="key batch"></i>Batch / stored data</span><span><i class="key risk"></i>Potential impact</span><span><i class="key failure"></i>Observed failure</span><span class="legend-note">Flows show topology, not measured traffic.</span></div>
   </section>
   <div class="information-grid">

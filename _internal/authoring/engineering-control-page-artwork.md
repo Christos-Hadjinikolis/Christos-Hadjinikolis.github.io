@@ -28,6 +28,17 @@ scenario, and a curated source-code investigation. These are synthetic fixtures,
 Keep promotional text grounded in those decisions rather than claiming measured savings or automatic
 root-cause analysis. The guide locates and explains code; it does not establish live run status.
 
+## Explanatory visuals already included
+
+Three vector figures complement the ninja scenes: `api-to-map.svg` explains the identity join;
+`schedules-and-triggers.svg` contrasts clock, upstream trigger, dataset and pause; `question-to-code.svg`
+shows the route from registry to source-backed answer. All are fictional and original to the article.
+The animated demo now starts with an incident, keeps health and runtime/schedule labels on the nodes,
+uses distinct stream dots and batch tokens, and provides hover/focus context. Motion is illustrative,
+can be disabled, and respects reduced-motion preferences. The supplied live page was used only as
+a private interaction reference; no production screenshot or topology is included in the site.
+Keep all three ninja placeholders: the author is preparing their images separately.
+
 ## Reusable character
 
 Use the author's supplied ninja reference when available. Preserve its silhouette, mask, proportions,

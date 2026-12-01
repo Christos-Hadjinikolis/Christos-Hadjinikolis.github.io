@@ -12,17 +12,17 @@ const systems = {
   serving: { name: "Customer totals", sub: "serving projection", owner: "Product services", purpose: "Publishes the customer-facing projection. Output visibility is checked independently of upstream job completion.", reads: "Live and reconciled totals", writes: "customer-total-view", runtime: "Publisher · event-triggered", source: "example/customer-projection · publish.py", ref: "demo-a1 · declared publication boundary" },
   api: { name: "Customer API", sub: "product boundary", owner: "Product services", purpose: "Serves the published customer total to the fictional commerce application.", reads: "customer-total-view", writes: "Customer response", runtime: "API · continuously serving", source: "example/customer-api · totals.py", ref: "demo-a1 · declared serving dependency" }
 };
-const state = { mode: "lambda", scenario: "healthy", telemetry: true, selected: "normaliser", question: "lineage", scheduleMode: "cron" };
+const state = { mode: "lambda", scenario: "stream", telemetry: true, selected: "normaliser", question: "lineage", scheduleMode: "cron", animate: !window.matchMedia("(prefers-reduced-motion: reduce)").matches };
 const $ = (id) => document.getElementById(id);
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 
 function graph() {
   if (state.mode === "kappa") return {
-    nodes: [["source",20,100],["normaliser",235,100],["live",450,100],["serving",665,100],["api",880,100]],
+    nodes: [["source",10,145],["normaliser",255,145],["live",500,145],["serving",745,145],["api",990,145]],
     edges: [["source","normaliser","stream"],["normaliser","live","stream"],["live","serving","stream"],["serving","api","stream"]]
   };
   return {
-    nodes: [["source",15,108],["normaliser",230,28],["live",445,28],["archive",230,190],["batch",445,190],["serving",665,108],["api",880,108]],
+    nodes: [["source",10,150],["normaliser",255,25],["live",500,25],["archive",255,275],["batch",500,275],["serving",745,150],["api",990,150]],
     edges: [["source","normaliser","stream"],["normaliser","live","stream"],["source","archive","batch"],["archive","batch","batch"],["live","serving","stream"],["batch","serving","batch"],["serving","api","stream"]]
   };
 }
@@ -53,18 +53,38 @@ function health(id) {
 function renderMap() {
   const g = graph();
   const pos = Object.fromEntries(g.nodes.map(([id,x,y]) => [id,{x,y}]));
-  const edges = g.edges.map(([from,to,kind]) => {
-    const a=pos[from], b=pos[to], x1=a.x+175, y1=a.y+43, x2=b.x, y2=b.y+43;
+  const edges = g.edges.map(([from,to,kind],index) => {
+    const a=pos[from], b=pos[to], x1=a.x+205, y1=a.y+63, x2=b.x, y2=b.y+63;
     const risk = state.telemetry && (health(from).cls === "failure" || affected().has(from) || (state.scenario === "batch" && from === "batch" && state.scheduleMode !== "paused"));
-    return `<path class="edge edge-${risk ? "risk" : kind}" d="M${x1},${y1} C${x1+24},${y1} ${x2-24},${y2} ${x2},${y2}" marker-end="url(#arrow-${risk ? "risk" : kind})"/>`;
+    const path=`M${x1},${y1} C${x1+23},${y1} ${x2-23},${y2} ${x2},${y2}`;
+    const moving=state.animate && state.telemetry && !risk && !(kind === "batch" && state.scheduleMode === "paused");
+    const token=moving ? (kind === "stream" ? [0,1.1,2.2].map(delay=>`<circle class="flow-token stream-token" r="3.5"><animateMotion dur="3.3s" begin="-${delay}s" repeatCount="indefinite"><mpath href="#demo-edge-${index}"/></animateMotion></circle>`).join("") : `<g class="flow-token batch-token"><rect x="-9" y="-5" width="18" height="10" rx="3"/><animateMotion dur="5.5s" begin="-${index*.7}s" repeatCount="indefinite"><mpath href="#demo-edge-${index}"/></animateMotion></g>`) : "";
+    return `<path id="demo-edge-${index}" class="edge edge-${risk ? "risk" : kind}" d="${path}" marker-end="url(#arrow-${risk ? "risk" : kind})"/>${token}`;
   }).join("");
   const nodes = g.nodes.map(([id,x,y]) => {
     const s=systems[id], h=health(id);
-    return `<g class="node ${h.cls} ${state.selected===id ? "selected" : ""}" transform="translate(${x},${y})" tabindex="0" role="button" aria-label="${s.name}, ${h.label}, owner ${s.owner}" aria-pressed="${state.selected===id}" data-node="${id}"><rect width="175" height="86" rx="9"/><text x="12" y="23" class="node-name">${s.name}</text><text x="12" y="44" class="node-sub">${s.sub}</text><text x="12" y="68" class="team">${s.owner.toUpperCase()}</text></g>`;
+    const type={source:"EVENT LOG",normaliser:"FLINK",live:"FLINK",archive:"ARCHIVE",batch:"AIRFLOW DAG",serving:"PUBLISHER",api:"API"}[id];
+    const schedule=nodeSchedule(id);
+    const dot=h.cls === "failure" ? "!" : h.cls === "risk" ? "?" : h.cls === "unknown" ? "?" : "✓";
+    const healthText=h.cls === "failure" ? id === "batch" ? "DAG failed · inspect run" : "CRITICAL · health alert" : h.cls === "risk" ? h.label : h.cls === "unknown" ? "Unknown · feed unavailable" : id === "batch" ? h.label : "Observed available";
+    return `<g class="node node-${id} ${h.cls} ${state.selected===id ? "selected" : ""}" transform="translate(${x},${y})" tabindex="0" role="button" aria-label="${s.name}, ${h.label}, ${schedule}, owner ${s.owner}" aria-pressed="${state.selected===id}" data-node="${id}"><rect class="node-body" width="205" height="126" rx="10"/><text x="12" y="20" class="node-type">${type}</text><g class="node-health-mark" transform="translate(186,17)"><circle r="9"/><text text-anchor="middle" y="4">${dot}</text></g><text x="12" y="43" class="node-name">${s.name}</text><text x="12" y="61" class="team">${s.owner.toUpperCase()}</text><text x="12" y="84" class="node-health-line">${healthText}</text><line x1="12" x2="193" y1="94" y2="94" class="node-rule"/><text x="12" y="113" class="node-schedule">${schedule}</text></g>`;
   }).join("");
-  const laneText = state.mode === "lambda" ? '<text x="235" y="15" class="lane-label">SPEED PATH</text><text x="235" y="176" class="lane-label">BATCH PATH</text>' : '<text x="235" y="66" class="lane-label">ONE STREAM-PROCESSING PATH</text><text x="235" y="222" class="edge-label">Replay retained history through the same logic; isolate and switch corrected output.</text>';
-  $("map").innerHTML = `<svg class="architecture" viewBox="0 0 1075 295" role="group" aria-label="${state.mode === "lambda" ? "Lambda batch and speed paths" : "Kappa stream-processing path with retained replay"}"><defs>${[["stream","#54bfb7"],["batch","#8190ce"],["risk","#e1ad58"]].map(([id,color])=>`<marker id="arrow-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="${color}"/></marker>`).join("")}</defs>${laneText}${edges}${nodes}</svg>`;
+  const laneText = state.mode === "lambda" ? '<text x="255" y="14" class="lane-label">LIVE · SPEED PATH</text><path d="M230 220 H725" class="lane-divider"/><text x="255" y="259" class="lane-label">HISTORICAL · BATCH PATH</text>' : '<text x="255" y="92" class="lane-label">ONE STREAM-PROCESSING PATH</text><text x="255" y="325" class="edge-label">Replay retained history through the same logic; isolate and switch corrected output.</text>';
+  $("map").innerHTML = `<svg class="architecture" viewBox="0 0 1210 420" role="group" aria-label="${state.mode === "lambda" ? "Lambda batch and speed paths" : "Kappa stream-processing path with retained replay"}"><defs>${[["stream","#54bfb7"],["batch","#8190ce"],["risk","#e1ad58"]].map(([id,color])=>`<marker id="arrow-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="${color}"/></marker>`).join("")}</defs>${laneText}${edges}${nodes}</svg>`;
   $("map-heading").textContent = state.mode === "lambda" ? "Two paths. One customer view." : "One processing path. Replay included.";
+  const svg=$("map").querySelector("svg");
+  if (!state.animate) svg.pauseAnimations();
+}
+
+function nodeSchedule(id) {
+  if (id === "batch") return {cron:"◷ daily 02:00 UTC",triggered:"ϟ after archive publication",dataset:"◇ on dataset updates",paused:"Ⅱ paused in Airflow"}[state.scheduleMode];
+  return {source:"↻ retained event stream",normaliser:"↻ continuous",live:"↻ continuous",archive:"↻ archive writer",serving:"ϟ when output changes",api:"↻ continuously serving"}[id];
+}
+
+function showMapCard(node) {
+  const id=node.dataset.node, s=systems[id], h=health(id);
+  $("map-hover").hidden=false;
+  $("map-hover").innerHTML=`<strong>${escapeHtml(s.name)}</strong><span class="hover-health ${h.cls}">${escapeHtml(h.label)}</span><p>${escapeHtml(nodeSchedule(id))} · ${escapeHtml(s.owner)}</p><p>${escapeHtml(id === "batch" ? state.scheduleMode === "triggered" ? "Declared trigger: archive publication. No next cron time; latest run is shown below." : state.scheduleMode === "cron" ? "Expected daily at 02:00 UTC. Last run and current pause state are separate observations." : state.scheduleMode === "paused" ? "Paused in Airflow. The latest run remains historical context." : "Runs when the input dataset updates; no daily cron." : h.cls === "failure" ? "Observed failure at 10:02 UTC. Select to inspect the signal and illustrative runbook." : h.cls === "risk" ? "Possible downstream impact, not a confirmed outage. Select to inspect the source." : "Simulated observation at 10:04 UTC. Select for inputs, outputs and evidence.")}</p>`;
 }
 
 function renderDetail() {
@@ -155,6 +175,8 @@ function renderAnswer() {
 }
 
 function render() {
+  $("map-hover").hidden=true;
+  $("animate").checked=state.animate;
   $("scenario").querySelectorAll('option[value="batch"],option[value="dag"]').forEach(option=>{option.disabled=state.mode === "kappa";});
   $("scenario").value=state.scenario;
   document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===state.mode)));
@@ -177,6 +199,12 @@ $("scenario").addEventListener("change",e=>{state.scenario=e.target.value;render
 $("telemetry").addEventListener("change",e=>{state.telemetry=e.target.checked;render();});
 $("question").addEventListener("change",e=>{state.question=e.target.value;renderAnswer();});
 $("schedule-mode").addEventListener("change",e=>{state.scheduleMode=e.target.value;render();});
+$("animate").addEventListener("change",e=>{state.animate=e.target.checked;renderMap();});
+$("map").addEventListener("pointerover",e=>{const node=e.target.closest("[data-node]");if(node)showMapCard(node);});
+$("map").addEventListener("pointerleave",()=>{$("map-hover").hidden=true;});
+$("map").addEventListener("focusin",e=>{const node=e.target.closest("[data-node]");if(node)showMapCard(node);});
+$("map").addEventListener("focusout",()=>{$("map-hover").hidden=true;});
+document.addEventListener("keydown",e=>{if(e.key === "Escape")$("map-hover").hidden=true;});
 $("map").addEventListener("click",e=>{const node=e.target.closest("[data-node]");if(node){state.selected=node.dataset.node;renderMap();renderDetail();}});
 $("map").addEventListener("keydown",e=>{if(e.key === "Enter" || e.key === " "){const node=e.target.closest("[data-node]");if(node){e.preventDefault();state.selected=node.dataset.node;renderMap();renderDetail();$("map").querySelector(`[data-node="${state.selected}"]`).focus();}}});
 render();
