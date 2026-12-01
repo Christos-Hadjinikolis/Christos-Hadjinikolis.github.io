@@ -73,12 +73,12 @@ The following commerce example is entirely fictional; its topology, rules and op
 
 ## Try The Shape Of It
 
-Start with **Streaming job fails**. The observed failure lands on Order normaliser; its downstream path shows potential impact. Open **From API to screen** to see the fictional monitoring response, identity mapping and resulting page state. Then try the schedule modes or the code-location question. The point is to make each visual claim traceable.
+The demo opens with a **streaming failure**: the critical badge sits on Order normaliser, while downstream components show potential impact. The unaffected batch branch keeps moving. Health and schedule labels are on the map; hover or focus a component for context, or select it for details. Switch to **Healthy system** to see both paths animate. Motion illustrates the topology, rather than measured traffic.
 
 <div class="ec-demo-wrap">
   <iframe class="ec-demo-frame" src="{{ '/assets/demos/engineering-control-page/index.html' | relative_url }}" title="Interactive fictional data platform control page with Lambda and Kappa architectures, alerts, schedules and lineage" loading="lazy"></iframe>
 </div>
-<p class="ec-demo-caption"><a href="{{ '/assets/demos/engineering-control-page/index.html' | relative_url }}" target="_blank" rel="noopener">Open the interactive example in a full tab</a>. All statuses are simulated; this page makes no production API calls. The question panel shows curated examples, not an AI service.</p>
+<p class="ec-demo-caption"><a href="{{ '/assets/demos/engineering-control-page/index.html' | relative_url }}" target="_blank" rel="noopener">Open the animated example in a full tab</a>. Try the DAG timetable modes, hover cards and “From API to screen” inspector. All statuses are simulated; this page makes no production API calls. The question panel shows curated examples, not an AI service. Animation can be paused and respects reduced-motion preferences.</p>
 
 ## Start With A Small, Explicit Model
 
@@ -132,6 +132,11 @@ This join is the essential step. A matching issue becomes an alert on **Order no
 
 That is an illustrative **page contract**, not a vendor payload. A red badge marks the observed problem; a separate downstream treatment marks possible impact. An arrow alone cannot prove the customer API is down. A component without configured monitoring should say so, rather than earning a green badge by omission.
 
+<figure class="blog-figure blog-figure--wide">
+  <img src="{{ '/assets/images/posts/2026/engineering-control-page/api-to-map.svg' | relative_url }}" alt="A fictional monitoring response joins registry identity and production scope, producing a critical alert badge on the Order normaliser component." width="1200" height="460" loading="lazy" />
+  <figcaption class="blog-figure__caption">The API supplies an observation. The registry places it on the system people recognise. The badge becomes a way into the issue, owner and runbook.</figcaption>
+</figure>
+
 ### Airflow: From API Reads To A Schedule Card
 
 An [Airflow 2 API](https://airflow.apache.org/docs/apache-airflow/2.10.4/stable-rest-api-ref.html) adapter can start with these read-only requests for each mapped DAG:
@@ -146,12 +151,12 @@ Use the DAG definition and latest run to show **how it starts, whether it is pau
 
 A schedule of `None` is not evidence of an unused job. Another DAG or a person may trigger it. Record a verified upstream trigger relationship separately, so its card can say “triggered by reconciliation after publication”. Dataset-triggered jobs need their own label. Next scheduled time is an expectation, not a promise of when compute will start.
 
-| Evidence | Result on the map | Decision it supports |
-| --- | --- | --- |
-| Fresh monitoring issue mapped to a production component | Health badge, priority, acknowledgement and runbook | What needs attention, and where to investigate |
-| Fresh Airflow run reports `failed` | Failed-run status on the owning component | A batch failure is visible even without a matching monitoring alert |
-| Cron, dataset timetable or declared upstream trigger | Schedule card explaining what starts the DAG | Whether to wait for a clock, an input or an upstream hand-off |
-| API read fails | Last observation timestamp and stale/unknown state | Whether the page has current evidence at all |
+<figure class="blog-figure blog-figure--wide">
+  <img src="{{ '/assets/images/posts/2026/engineering-control-page/schedules-and-triggers.svg' | relative_url }}" alt="Four fictional schedule cards distinguish a daily schedule, an upstream publication trigger, input dataset updates and a paused DAG, each with different operational meaning." width="1200" height="490" loading="lazy" />
+  <figcaption class="blog-figure__caption">Clock, trigger, dataset and pause are different answers to “what starts this job?” Last-run state is a separate observation.</figcaption>
+</figure>
+
+A fresh Airflow run reporting `failed` can put a failure signal on its owning component even without a matching monitoring issue. A failed API read should instead show a last-observed timestamp and stale or unknown state. These are different reasons for drawing different marks.
 
 Poll adapters independently, cache results and bound query cost. A monitoring outage should not hide schedules; an Airflow outage should not erase alerts. [Flink's monitoring API](https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/rest_api/) can add job and checkpoint context through the same approach. The page reads these tools; it does not need permission to trigger, clear or pause jobs.
 
@@ -203,6 +208,11 @@ For a fictional question such as “where do we exclude cancelled orders from cu
 2. **Locate the symbol** through a code graph; use text search for a field or configuration key.
 3. **Read the implementation** at the lines returned, following callers where needed.
 4. **Answer with citations** to repository, commit, path and lines, plus the owner if requested.
+
+<figure class="blog-figure blog-figure--wide">
+  <img src="{{ '/assets/images/posts/2026/engineering-control-page/question-to-code.svg' | relative_url }}" alt="A fictional cancelled-order question follows the system registry to a symbol and its callers, reads source lines at a commit, and returns an explanation with citations." width="1200" height="430" loading="lazy" />
+  <figcaption class="blog-figure__caption">The guide narrows the search before reading code. A source reference makes the explanation checkable; fluency alone does not.</figcaption>
+</figure>
 
 Our guide exposes six bounded tools for finding systems, ownership, lineage, code symbols, text and source lines. An MCP server provides that tool interface and holds the repository credentials; the guide has no general shell or production write tools. A selected component gives the conversation a useful starting point. The page can show the tool steps alongside the cited answer.
 
