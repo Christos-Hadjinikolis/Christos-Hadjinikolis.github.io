@@ -19,7 +19,7 @@
       <button type="button" data-mode="lambda" aria-pressed="true">Lambda</button>
       <button type="button" data-mode="kappa" aria-pressed="false">Kappa</button>
     </div>
-    <label class="scenario-label">Scenario <select id="scenario"><option value="healthy">Healthy system</option><option value="stream">Streaming job fails</option><option value="batch">Batch output is late</option></select></label>
+    <label class="scenario-label">Scenario <select id="scenario"><option value="healthy">Healthy system</option><option value="stream">Streaming job fails</option><option value="batch">Batch output is late</option><option value="dag">Airflow DAG fails</option></select></label>
     <label class="telemetry-label"><input type="checkbox" id="telemetry" checked> Telemetry connected</label>
   </div>
   <div class="summary" aria-live="polite"><span id="health-summary">No active alerts</span><span id="freshness">Simulated snapshot · 10:04 UTC</span></div>
@@ -34,19 +34,28 @@
       <div class="detail-title-row"><h2 id="detail-title">Order normaliser</h2><span id="detail-status" class="status-tag">Running</span></div>
       <p id="detail-purpose"></p>
       <dl id="detail-facts"></dl>
+      <div id="detail-alert"></div>
       <p class="evidence" id="detail-evidence"></p>
     </section>
     <section class="schedule-card" aria-labelledby="schedule-heading">
-      <p class="eyebrow">03 / SCHEDULE &amp; FRESHNESS</p><h2 id="schedule-heading">What happens next?</h2>
+      <p class="eyebrow">03 / SCHEDULE &amp; FRESHNESS</p><h2 id="schedule-heading">What starts this job?</h2>
+      <label class="schedule-mode-label" for="schedule-mode">Reconciliation timetable</label>
+      <select id="schedule-mode"><option value="cron">Daily at 02:00 UTC</option><option value="triggered">Triggered after archive publication</option><option value="dataset">On input dataset update</option><option value="paused">Paused DAG</option></select>
       <div id="schedule"></div>
       <p class="small-note">Successful compute, published output and customer-visible freshness are separate signals.</p>
     </section>
   </div>
+  <details class="api-card" id="api-evidence">
+    <summary>From API to screen <span>Inspect the synthetic requests, responses and mapping.</span></summary>
+    <p class="small-note">These are illustrative fixtures, not live calls. Changing the scenario or timetable updates the evidence below.</p>
+    <div id="api-pipeline"></div>
+  </details>
   <section class="question-card" aria-labelledby="questions-heading">
     <div class="section-heading"><div><p class="eyebrow">04 / QUESTIONS THE MAP CAN ROUTE</p><h2 id="questions-heading">Follow the evidence.</h2></div><span class="demo-badge">CURATED ANSWERS</span></div>
     <label class="sr-only" for="question">Example investigation</label>
-    <select id="question"><option value="lineage">Where does the customer total come from?</option><option value="business">Why might the live total change later?</option><option value="impact">What is affected by this incident?</option></select>
+    <select id="question"><option value="lineage">Where does the customer total come from?</option><option value="code">Where is the cancelled-order exclusion implemented?</option><option value="business">Why might the live total change later?</option><option value="impact">What is affected by this incident?</option></select>
     <div id="answer" aria-live="polite"></div>
+    <div id="guide-trace"></div>
   </section>
   <footer><strong>Illustrative data only.</strong> No production connections, real company topology or live AI. All names, rules, times and source references are fictional.</footer>
 </main>
