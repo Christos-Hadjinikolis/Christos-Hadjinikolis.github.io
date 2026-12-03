@@ -40,11 +40,15 @@ permalink: /my-cv.html
       </div>
     </div>
 
-    <div class="page-panel">
+    <div class="page-panel cv-portrait-panel">
       <figure class="page-panel-image page-panel-image--wide">
         <img src="{{ 'assets/images/pages/cv/big-data-london-2018-cv.jpeg' | relative_url }}" alt="Christos Hadjinikolis presenting at Big Data London in 2018" loading="lazy" />
       </figure>
-      <h3>How I work</h3>
+    </div>
+  </section>
+
+  <section class="page-panel cv-working-principles" aria-labelledby="cv-how-i-work">
+      <h3 id="cv-how-i-work">How I work</h3>
       <ul class="page-rule-list">
         <li>
           <strong>Build and manage technical teams</strong>
@@ -67,10 +71,9 @@ permalink: /my-cv.html
           Created a control page bringing system flows, ownership, monitoring, alerts and schedules into one operational view for Product, analysts and engineers.
         </li>
       </ul>
-    </div>
   </section>
 
-  <section class="page-grid">
+  <section class="page-grid cv-content-grid" aria-label="Career details">
     <div class="page-panel">
       <h3>Selected impact</h3>
       <ul class="page-list">

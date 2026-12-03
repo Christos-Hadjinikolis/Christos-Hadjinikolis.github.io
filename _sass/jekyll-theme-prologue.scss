@@ -1530,6 +1530,24 @@
 
 	.cv-page {
 		.page-panel { min-width: 0; text-align: left; }
+		.page-hero { align-items: start; }
+		.cv-portrait-panel { padding: 0.8rem; }
+		.cv-portrait-panel .page-panel-image { margin: 0; }
+		.cv-portrait-panel .page-panel-image img { aspect-ratio: 4 / 3; }
+		.cv-working-principles { margin-bottom: 1.5rem; }
+		.cv-working-principles .page-rule-list {
+			display: grid;
+			gap: 1rem 1.5rem;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.cv-working-principles .page-rule-list li + li { margin-top: 0; }
+		.cv-content-grid { display: block; columns: 2; column-gap: 1.5rem; }
+		.cv-content-grid > .page-panel { break-inside: avoid; margin-bottom: 1.5rem; }
+		@media screen and (max-width: 980px) {
+			.cv-content-grid { columns: 1; }
+			.cv-working-principles .page-rule-list { grid-template-columns: 1fr; }
+		}
+
 		.page-actions .button { height: auto; line-height: 1.4; white-space: normal; text-align: center; }
 		.page-list li { padding-left: 0.15rem; margin-bottom: 0.8rem; }
 		.page-rule-list,
