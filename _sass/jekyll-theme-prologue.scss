@@ -853,6 +853,28 @@
 		max-width: none;
 	}
 
+	// Keep homepage introductions spacious on desktop and readable on smaller screens.
+	.section-shell--portfolio.section-shell:not(.cover) > .section-inner > header,
+	.section-shell--portfolio.section-shell:not(.cover) > .section-inner > p,
+	.section-shell--about-me.section-shell:not(.cover) > .section-inner > header,
+	.section-shell--about-me.section-shell:not(.cover) > .section-inner > p,
+	.section-shell--about-me.section-shell:not(.cover) > .section-inner > .image.featured {
+		max-width: 72rem;
+	}
+
+	.section-shell--portfolio.section-shell:not(.cover) > .section-inner > p,
+	.section-shell--about-me.section-shell:not(.cover) > .section-inner > p {
+		font-size: 1.06rem;
+		line-height: 1.7;
+	}
+
+	@media screen and (max-width: 736px) {
+		.section-shell--portfolio.section-shell:not(.cover) > .section-inner > p,
+		.section-shell--about-me.section-shell:not(.cover) > .section-inner > p {
+			font-size: 1rem;
+		}
+	}
+
 	.section-shell--portfolio .row,
 	.section-shell--portfolio .portfolio-grid {
 		margin-top: 2.5rem;
@@ -981,6 +1003,7 @@
 
 	.section-shell--about-me .image.featured img {
 		aspect-ratio: 16 / 8.5;
+		max-height: 34rem;
 		object-fit: cover;
 	}
 

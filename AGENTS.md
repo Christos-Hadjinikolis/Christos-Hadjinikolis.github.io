@@ -10,6 +10,9 @@
   changing shared presentation. Check wrapping, content clipping, legibility,
   whitespace, focus states and horizontal overflow. Avoid adding filler content
   merely to occupy space.
+- Design for wide desktop screens as well as mobile: use available width where
+  it improves presentation, maintain comfortable reading lengths and type sizes,
+  and adapt columns, spacing and images deliberately at smaller viewports.
 - Preserve the user's established branding and the canonical Friggeri CV design.
   Keep current claims accurate and distinguish team delivery and UAT from
   completed production outcomes.
