@@ -2,7 +2,15 @@
 
 Purpose: single working context file for CV tailoring, role-fit analysis, cover letters, recruiter notes, and interview preparation.
 
-Last consolidated: 2026-07-31
+Last consolidated: 2026-12-03
+
+The July 2026 material below is historical context. For current delivery evidence,
+throughput wording and attribution boundaries, read
+[`2026-year-end-cv-context.md`](2026-year-end-cv-context.md) first.
+Use approximately 90 million AIS signals/day in current public copy; do not
+convert the older hourly record figure into an equivalent current metric.
+Synthetic position generation is implementation/UAT evidence, not a production
+rollout. The current role remains Engineering Manager / ML Systems Lead.
 
 ## Source Files
 

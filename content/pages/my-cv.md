@@ -3,12 +3,12 @@ title: My CV
 subtitle: Engineering Manager Snapshot
 intro_theme: cv
 intro_kicker: "Curated Overview"
-intro_summary: "Engineering Manager for production ML and data platforms: people development, technical direction and delivery, with explicit career progression and supported outcomes."
+intro_summary: "Engineering Manager for production ML and real-time data platforms: people development, reliable predictions and shared operational understanding."
 intro_card_title: "What To Remember"
 intro_points:
-  - "Six direct reports and a ten-person cross-functional team"
+  - "Real-time AIS and ML infrastructure processing approximately 90 million signals/day"
   - "Engineering Manager since February 2022; industry experience since 2016"
-  - "Team development, faster delivery feedback and reliable production ML"
+  - "Team development, prediction stability and shared operational visibility"
 layout: "page"
 icon: fa-id-card
 icon_image: assets/images/site/icons/cv.svg
@@ -21,7 +21,7 @@ permalink: /my-cv.html
       <div class="page-kicker">🧠 Positioning</div>
       <h3>Engineering Manager for production ML and data platforms</h3>
       <p class="page-summary">
-        I manage six direct reports and lead a ten-person cross-functional team at Vortexa, with responsibility for people development, technical direction and delivery. I became Engineering Manager in February 2022 after joining as a Senior ML Engineer in December 2020. My teams turn research and complex data into reliable products.
+        I lead the team responsible for Vortexa’s business-critical real-time AIS and ML infrastructure, processing approximately 90 million AIS signals/day. My work combines people development, technical direction, delivery and operational reliability. I became Engineering Manager in February 2022 after joining as a Senior ML Engineer in December 2020. The July 2026 team snapshot records six direct reports and a ten-person cross-functional team.
       </p>
       <ul class="page-pills">
         <li class="page-pill">👥 Team leadership</li>
@@ -33,7 +33,7 @@ permalink: /my-cv.html
       </ul>
       <div class="page-actions">
         <a href="{{ '/catch-up/' | relative_url }}" class="button">Book a Catch-up</a>
-        <a href="{{ '/assets/pdfs/cv.pdf' | relative_url }}" class="button scrolly">Download PDF CV</a>
+        <a href="{{ '/assets/pdfs/cv.pdf' | relative_url }}" class="button scrolly">Download PDF CV · December 2026</a>
         <a href="{{ '/experience.html' | relative_url }}" class="button scrolly">Open Experience Timeline</a>
       </div>
     </div>
@@ -46,7 +46,7 @@ permalink: /my-cv.html
       <ul class="page-rule-list">
         <li>
           <strong>Build and manage technical teams</strong>
-          Manage six direct reports, coach colleagues, run performance and career reviews, and set delivery priorities with a ten-person cross-functional team.
+          Coach colleagues, run performance and career reviews, and agree delivery priorities across engineering, Data Science, Product and domain analysis.
         </li>
         <li>
           <strong>Move ML work from research towards production</strong>
@@ -58,7 +58,11 @@ permalink: /my-cv.html
         </li>
         <li>
           <strong>Help teams deliver with confidence</strong>
-          Make changes easier to test and review, share architecture decisions, and reduce dependence on individual experts.
+          Make changes easier to test and review, share architecture decisions, and define risk, required behaviour, validation and rollout considerations for LLM-assisted engineering.
+        </li>
+        <li>
+          <strong>Make operational knowledge shared</strong>
+          Created a control page bringing system flows, ownership, monitoring, alerts and schedules into one operational view for Product, analysts and engineers.
         </li>
       </ul>
     </div>
@@ -68,12 +72,17 @@ permalink: /my-cv.html
     <div class="page-panel">
       <h3>📌 Evidence Behind The CV</h3>
       <ul class="page-list">
-        <li><strong>People:</strong> manage six direct reports and lead a ten-person cross-functional team. Retained the full team and supported every member’s promotion or progression in the July 2026 team snapshot.</li>
+        <li><strong>People:</strong> six direct reports and leadership of a ten-person cross-functional team (July 2026 snapshot). Retained the full team and supported every member’s promotion or progression in the July 2026 team snapshot.</li>
         <li><strong>Hiring and growth:</strong> hiring manager for six roles over time; shaped hiring, system-design interviews, onboarding and mentoring as Data Production grew from four to more than thirty people.</li>
         <li><strong>Delivery:</strong> cut a three-hour pipeline development feedback loop to under five minutes through local end-to-end tests and reusable data-access patterns.</li>
-        <li><strong>Estate:</strong> own engineering strategy and delivery for a live ML/data estate turning roughly 6M vessel-position records/hour into production intelligence for 13.5K monitored vessels.</li>
+        <li><strong>Estate:</strong> lead the team responsible for real-time AIS and ML infrastructure processing approximately 90 million AIS signals/day; the figure describes incoming signals, not model-inference volume.</li>
         <li><strong>ML delivery:</strong> led 0-to-1 research-to-production delivery for destination and arrival-time sequence/transformer models in PyTorch.</li>
         <li><strong>Evaluation:</strong> established batch/online model-evaluation and replay loops, analysed failure modes with domain experts and Product, and converted findings into model, data, and interface improvements.</li>
+        <li><strong>2026 delivery:</strong> led team delivery of production Kalman filtering, new destination models and more stable committed destination predictions, with fixes to ship-to-ship transfer and cargo-release prediction behaviour.</li>
+        <li><strong>Human oversight:</strong> enabled human-in-the-loop AIS noise-cleaning interventions and strengthened validation, replay, monitoring and prediction guardrails.</li>
+        <li><strong>Batch efficiency:</strong> led sharding, Polars adoption and I/O optimisation that reduced end-to-end batch latency by approximately 25%, including a key processing stage cut from over two hours to about 22 minutes. Established reusable patterns and end-to-end testing foundations for other engineers to extend.</li>
+        <li><strong>Shared operational context:</strong> created a control page that makes system relationships, ownership, monitoring, alerts and schedules accessible to Product, analysts and engineers, replacing knowledge held only in individual mental maps.</li>
+        <li><strong>Cross-team delivery:</strong> advanced synthetic vessel-position generation through implementation and UAT with a partner team; aligned destination-prediction expectations through cross-functional workshops.</li>
         <li><strong>Platform direction:</strong> led the Kafka Streams-to-Flink migration, enabling compute scaling independent of Kafka partitioning and improving operational visibility and maintainability; established shared on-call, runbooks and rollback/fallback practices.</li>
       </ul>
     </div>
@@ -81,7 +90,7 @@ permalink: /my-cv.html
     <div class="page-panel">
       <h3>🧪 Applied AI & Tooling</h3>
       <ul class="page-list">
-        <li><strong><a href="{{ '/2026/08/01/skeleton-replay-runtime-architecture-evidence.html' | relative_url }}">Promet</a>:</strong> personal project exploring local AI assistant runtimes, voice, tool execution, approval boundaries, durable state and trace/replay workflows.</li>
+        <li><strong>Promet:</strong> personal project exploring local AI assistant runtimes, voice, tool execution, approval boundaries, durable state and trace/replay workflows.</li>
         <li><strong><a href="https://pypi.org/project/skeleton-replay/">skeleton-replay</a>:</strong> public Python tooling that turns script/pytest runs into traces, architecture snapshots, workflow evidence, and replayable reports for review, debugging, onboarding, and LLM-assisted code understanding.</li>
         <li><strong><a href="https://plugins.jetbrains.com/plugin/32807-skeleton-replay">Skeleton Replay plugin</a>:</strong> PyCharm/IntelliJ workflow that brings runtime evidence and source navigation into the IDE.</li>
         <li><strong><a href="https://pypi.org/project/dynamicio/">dynamicio</a>:</strong> Python library for explicit data-access boundaries and schema validation, used across 15+ repositories to support local testing and reusable ML/data workflows.</li>
@@ -91,7 +100,7 @@ permalink: /my-cv.html
     <div class="page-panel">
       <h3>📚 Career Snapshot</h3>
       <ul class="page-timeline">
-        <li><strong>02/2022–present · Vortexa, London</strong><br>Engineering Manager / ML Systems Lead: six direct reports, a ten-person cross-functional team, and responsibility for people development, technical direction and delivery.</li>
+        <li><strong>02/2022–present · Vortexa, London</strong><br>Engineering Manager / ML Systems Lead: people development, technical direction, delivery and operational reliability; six direct reports and a ten-person team in the July 2026 snapshot.</li>
         <li><strong>12/2020–02/2022 · Vortexa, London</strong><br>Senior ML Engineer, before progressing into engineering management.</li>
         <li><strong>04/2016–12/2020 · Data Reply, London</strong><br>Senior Consultant and first London spin-off consultant; grew from data scientist into ML engineer while supporting team growth, client delivery, mentoring, and project leadership across Vodafone, CNHi, and UBS.</li>
         <li><strong>2010–2016 · KCL, UCL, GSM, David Game College</strong><br>Teaching and academic roles across computing, AI, software, and data subjects.</li>

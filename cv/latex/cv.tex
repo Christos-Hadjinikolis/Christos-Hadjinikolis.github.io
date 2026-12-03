@@ -27,7 +27,7 @@
     citecolor=linkaccent,
     pdfborder={0 0 0},
     pdfauthor={Christos Hadjinikolis},
-    pdftitle={Christos Hadjinikolis CV - Engineering Manager}
+    pdftitle={Christos Hadjinikolis CV - Engineering Manager - December 2026}
 }
 
 % Canonical header override: restores a compact charcoal band while
@@ -113,7 +113,7 @@
     \section{ML product}
         {\footnotesize production ML\\eval/replay\\data contracts\\model monitoring}
     \section{maturity}
-        {\footnotesize ADRs/forums\\runbooks/on-call\\local E2E tests\\rollback/fallback}
+        {\footnotesize shared control page\\ADRs/reviews\\runbooks/on-call\\local E2E tests}
     \section{domain}
         {\footnotesize commodity intel\\maritime data\\AI standards\\explainability}
     \section{tooling}
@@ -121,7 +121,7 @@
 \end{aside}
 
 \section{about me}
-{\normalsize I am an \textbf{Engineering Manager and ML systems lead} with 16 years across applied AI, data platforms, backend services, consulting, and academic research. I lead cross-functional teams that turn research-grade models, high-volume data, and ambiguous product requirements into reliable production systems. Engineering Manager since February 2022, following industry ML engineering and consulting roles since 2016. My work combines people development, architecture, delivery ownership, streaming infrastructure, model/API serving, evaluation and operational reliability.}
+{\normalsize I am an \textbf{Engineering Manager and ML systems lead} with 16 years across applied AI, data platforms, consulting and research. I lead teams that turn noisy data, research models and ambiguous product requirements into reliable production systems. Engineering Manager since February 2022, following industry roles since 2016. My work combines people development, streaming-platform direction, model evaluation and operational ownership. I also build shared operational tools that make complex systems understandable to engineers, Product and analysts.}
 \section{work-experience}
 \begin{entrylist}
     \entry
@@ -132,17 +132,18 @@
         {\small
         \setlength{\parindent}{0pt}
         \setlength{\leftskip}{0pt}
-        I lead technical direction and delivery for Vortexa's live post-ingestion ML/data estate, turning \textbf{~6M} vessel-position records/hour into production commodity intelligence for \textbf{13.5K} monitored vessels. Manage \textbf{6} direct reports and lead a \textbf{10-person} cross-functional team accountable for model quality, data-product interfaces, client and stakeholder clarity, reliability, and delivery maturity. Joined as Senior ML Engineer in December 2020; Engineering Manager / ML Systems Lead since February 2022.
+        I lead the team responsible for Vortexa's business-critical real-time AIS and ML infrastructure, processing approximately \textbf{90 million AIS signals/day}. Own technical direction, delivery and operational reliability; managed \textbf{6} direct reports within a \textbf{10-person} cross-functional team (July 2026 snapshot). Joined as Senior ML Engineer in December 2020; Engineering Manager / ML Systems Lead since February 2022.
 
         }
         \begin{itemize}[leftmargin=1.1em]
-            \item \footnotesize\textbf{People \& Delivery:} Manage \textbf{6} direct reports across Product, SME analysis, Data Science, and Data Engineering; own performance reviews, career development and delivery. Hiring manager for \textbf{6} roles; shaped onboarding and hiring practices as Data Production grew from \textbf{4 to 30+}. Retained the full team and supported every member's promotion or progression (July 2026 snapshot).
-            \item \footnotesize\textbf{Technical Direction:} Shape architecture and engineering direction across model/API serving, streaming pipelines, evaluation/replay interfaces, data contracts, and downstream product integrations; serve as a senior technical escalation point while remaining close to implementation and long-term system evolution.
-            \item \footnotesize\textbf{Production ML Systems:} Led research-to-production delivery for destination and arrival-time sequence/transformer models in \textbf{PyTorch}; established MLflow, model/data versioning, evaluation, replay, monitoring and model-serving workflows.
-            \item \footnotesize\textbf{Streaming \& Distributed Processing:} Led the \textbf{Kafka Streams-to-Flink} migration as a strategic platform move, improving operational visibility, state/checkpointing, maintainability, and compute scaling independent of Kafka partitioning.
-            \item \footnotesize\textbf{Reliability \& Observability:} Maintained signal-quality controls, live accuracy monitoring, runbooks, rollback/fallback paths, shared on-call, and \textbf{MTTR} under \textbf{30} min for production prediction and streaming systems.
-            \item \footnotesize\textbf{Engineering Maturity:} Standardised I/O seams, schema/data validations, repo archetypes, ADRs, dev containers, local E2E tests, and DORA/Jira delivery-health signals; cut a \textbf{3h} DAG feedback loop to under \textbf{5} min.
-            \item \footnotesize\textbf{Client \& Stakeholder Alignment:} Addressed direct client and stakeholder concerns and ran workshops across Product, SMEs, analysts, and engineers to balance product pull with engineering trade-offs, turning model-quality disputes into measurable workstreams.
+            \item \footnotesize\textbf{People \& Delivery:} Own performance reviews, career development, mentoring and delivery priorities across engineering, Data Science, Product and domain analysis. Hiring manager for \textbf{6} roles; shaped onboarding and hiring practices as Data Production grew from \textbf{4 to 30+}. Supported every team member's promotion or progression (July 2026 snapshot).
+            \item \footnotesize\textbf{Production ML \& Signal Quality:} Led team delivery of production Kalman filtering and new destination models that reduced unstable committed predictions; addressed ship-to-ship transfer and cargo-release inconsistencies. Established \textbf{PyTorch}/MLflow model-serving, versioning, evaluation, replay and monitoring practices.
+            \item \footnotesize\textbf{Streaming Platform:} Led the \textbf{Kafka Streams-to-Flink} migration, improving operational visibility, state/checkpointing and maintainability, with compute scaling independent of Kafka partitioning.
+            \item \footnotesize\textbf{Batch Efficiency:} Led sharding, \textbf{Polars} adoption and I/O optimisation, cutting end-to-end batch latency by approximately \textbf{25\%} and a key processing stage from \textbf{over 2h to about 22 min}. Established reusable patterns and E2E tests so other engineers could extend the gains with fast feedback.
+            \item \footnotesize\textbf{Shared Operational Understanding:} Created a \textbf{control page} centralising system flows, ownership, monitoring, alerts and schedules. Turned knowledge held in individual mental maps into a shared operational view for \textbf{Product, analysts and engineers}, supporting investigation and cross-team design discussions.
+            \item \footnotesize\textbf{Reliability \& Human Oversight:} Enabled human-in-the-loop interventions in AIS noise cleaning; strengthened QA, replay, prediction guardrails, runbooks, shared on-call and rollback/fallback paths while maintaining accountability for the wider production estate.
+            \item \footnotesize\textbf{Engineering Practice:} Cut a \textbf{3h} pipeline-development feedback loop to under \textbf{5} min through local E2E tests and reusable I/O boundaries. Introduced risk-based reviews for \textbf{LLM-assisted development}, with explicit required behaviour, validation, reviewer guidance and rollout considerations.
+            \item \footnotesize\textbf{Cross-Team Alignment:} Led destination-prediction workshops to align accuracy, stability, explainability and vessel-versus-cargo destination semantics. Advanced synthetic vessel-trail generation with a partner team through implementation and \textbf{UAT}.
         \end{itemize}
     }
     \entry
@@ -204,7 +205,7 @@
 \begin{entrylist2}
     \entrytwo
         {\small}
-        {\small \href{https://christos-hadjinikolis.github.io/2026/08/01/skeleton-replay-runtime-architecture-evidence.html}{Promet}}
+        {\small Promet}
         {\small Personal project | Local AI harness}
         {\footnotesize Applied AI project exploring voice, memory, tool-use, and streaming assistant workflows; hands-on work on local runtimes, faster-whisper STT, Kokoro/\textbf{Hugging Face} assets, tool routing, schema validation, approval gates, durable state, traces, and deterministic replay/evaluation for auditable LLM interactions.}
     \entrytwo

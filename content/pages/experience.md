@@ -166,13 +166,13 @@ permalink: /experience.html
           <div class="experience-badge">Architecture · Delivery · People</div>
         </div>
         <p class="experience-hook">
-          I joined Vortexa as a Senior ML Engineer in December 2020 and became Engineering Manager in February 2022. I now manage six direct reports and lead a ten-person cross-functional team, with responsibility for people development, technical direction and delivery of live ML and data services supporting maritime intelligence.
+          I joined Vortexa as a Senior ML Engineer in December 2020 and became Engineering Manager in February 2022. I lead the team responsible for business-critical real-time AIS and ML infrastructure, with accountability for people development, technical direction, delivery and operational reliability. The July 2026 snapshot records six direct reports and a ten-person cross-functional team.
         </p>
         <div class="experience-columns">
           <div class="experience-mini-panel">
             <h5>What I lead</h5>
             <ul class="page-list">
-              <li>6 direct reports across Product, SME analysis, Data Science, and Data Engineering, plus leadership of a 10-person cross-functional team.</li>
+              <li>Six direct reports across Product, domain analysis, Data Science and Data Engineering, plus leadership of a ten-person cross-functional team (July 2026 snapshot).</li>
               <li>Performance reviews, career development and delivery priorities. Retained the full team and supported every member’s promotion or progression in the July 2026 team snapshot.</li>
               <li>Hiring manager for six roles over time; shaped hiring practices, system-design interviews, onboarding and mentoring as Data Production grew from four to more than thirty people.</li>
               <li>Workshops across Product, SMEs, analysts, and engineers to turn model-quality disputes into shared definitions, measurable objectives, interface/SLA proposals, and OKR-linked workstreams.</li>
@@ -182,12 +182,18 @@ permalink: /experience.html
           <div class="experience-mini-panel">
             <h5>Engineering decisions and outcomes</h5>
             <ul class="page-list">
-              <li>A live ML/data estate processing roughly 6M vessel-position records/hour into production intelligence for 13.5K monitored vessels.</li>
+              <li>Real-time AIS and ML infrastructure processing approximately 90 million AIS signals/day (2026 review); this is an incoming-signal measure, not model-inference throughput.</li>
               <li>0-to-1 research-to-production delivery for destination and arrival-time sequence/transformer models in PyTorch.</li>
               <li>MLflow, model/data versioning, automated evaluation gates, replay, monitoring, and model-serving workflows.</li>
               <li>Batch/online model-evaluation and replay loops; failure-mode analysis with domain experts and Product to drive model, data, and interface improvements.</li>
               <li>Led the Kafka Streams-to-Flink migration, enabling compute scaling independent of Kafka partitioning and improving operational visibility and maintainability. Established shared on-call, runbooks and rollback/fallback practices.</li>
               <li>Introduced local end-to-end tests and reusable data-access patterns, cutting a three-hour pipeline development feedback loop to under five minutes and reducing dependence on individual reviewers.</li>
+              <li>Led team delivery of production Kalman filtering, new destination models and more stable committed destination predictions; addressed ship-to-ship transfer and cargo-release prediction inconsistencies.</li>
+              <li>Enabled human-in-the-loop AIS noise-cleaning interventions and strengthened QA, replay and prediction guardrails.</li>
+              <li>Led batch-runtime optimisation through sharding, Polars adoption and I/O improvements: approximately 25% lower end-to-end latency, including a key stage reduced from over two hours to about 22 minutes. Established reusable patterns and end-to-end tests for other engineers to extend with fast feedback.</li>
+              <li>Created a shared control page joining system flows and ownership with operational monitoring, alerts and schedules, making individual mental maps accessible to Product, analysts and engineers.</li>
+              <li>Advanced synthetic vessel-position generation with a partner team through implementation and UAT.</li>
+              <li>Introduced risk-based LLM-assisted engineering reviews with explicit required behaviour, validation, focused reviewer guidance and rollout considerations.</li>
               <li>Started a weekly architecture forum to share decisions and reduce knowledge silos across teams.</li>
             </ul>
           </div>

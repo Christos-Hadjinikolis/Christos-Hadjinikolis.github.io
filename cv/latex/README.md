@@ -183,3 +183,22 @@ Keep the published PDF, `content/pages/my-cv.md`, `content/pages/experience.md`
 and the homepage intro/about sections consistent with the canonical source.
 Private application assessments belong in the ignored `context/positioning/`
 folder and must not enter the generated website.
+
+## December 2026 published edition
+
+The year-end edition incorporates the 2026 review and December batch-performance
+evidence, keeping the Friggeri design and all career sections. Current source
+context starts at `context/baseline/2026-year-end-cv-context.md`; raw review and
+image observations remain in the ignored context folders. Supplied screenshots
+are not retained.
+
+The public download is `assets/pdfs/cv.pdf`, with a dated copy at
+`assets/pdfs/cv-2026-12-03.pdf`. Build from this workspace with
+`latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=build/year-end-2026 cv.tex`.
+Copy the inspected PDF to `cv.pdf` and both public asset paths.
+The prior canonical source/PDF and previously served PDF are archived under
+`versions/2026-12-03-before-year-end/`, excluded from the generated site.
+
+The 25% result concerns end-to-end batch runtime. The stage observation of over
+two hours to about 22 minutes has a separate scope, and neither is the historical
+three-hour-to-under-five-minute local development feedback result.
