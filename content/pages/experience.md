@@ -57,7 +57,7 @@ permalink: /experience.html
         </li>
         <li>
           <strong>Current years: people, direction and delivery</strong>
-          I now manage six direct reports and lead a ten-person cross-functional team, combining career development, technical direction, stakeholder priorities and production ownership.
+          I lead cross-functional work, combining career development, technical direction, stakeholder priorities and production ownership.
         </li>
       </ul>
     </div>
@@ -156,21 +156,21 @@ permalink: /experience.html
     <div class="experience-step">
       <div class="experience-era">
         <span class="period">12/2020–present</span>
-        <span class="label">ML engineering to management<br>teams, systems, delivery</span>
+        <span class="label">Engineering leadership<br>teams, systems, delivery</span>
       </div>
       <article class="experience-card">
         <div class="experience-card-head">
           <div>
             <h4>🚢 Vortexa: managing teams and live ML/data systems at scale</h4>
-            <div class="experience-role">Senior ML Engineer → Engineering Manager / ML Systems Lead</div>
+            <div class="experience-role">Engineering Manager / ML Systems Lead</div>
             <div class="experience-location">London, UK</div>
           </div>
           <div class="experience-badge">Architecture · Delivery · People</div>
         </div>
         <p class="experience-hook">
-          At Vortexa I progressed from senior ML engineering into engineering management. I lead the team responsible for business-critical real-time AIS and ML infrastructure, with accountability for people development, technical direction, delivery and operational reliability. The July 2026 snapshot records six direct reports and a ten-person cross-functional team.
+          At Vortexa I lead the team responsible for business-critical real-time AIS and ML infrastructure, with accountability for people development, technical direction, delivery and operational reliability. The July 2026 snapshot records six direct reports and a ten-person cross-functional team.
         </p>
-        <div class="experience-columns">
+        <div class="experience-columns experience-columns--outcomes">
           <div class="experience-mini-panel">
             <h5>What I lead</h5>
             <ul class="page-list">
