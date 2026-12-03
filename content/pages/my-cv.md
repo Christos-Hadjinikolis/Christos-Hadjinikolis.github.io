@@ -1,4 +1,6 @@
 ---
+description: "Explore Christos Hadjinikolis’s CV: engineering leadership, production ML, real-time data systems, platform reliability and research."
+seo_keywords: ["engineering manager", "ML engineering", "streaming data", "platform leadership", "CV"]
 title: My CV
 subtitle: Engineering leadership · production ML · real-time data
 intro_theme: cv
@@ -7,7 +9,7 @@ intro_summary: "Engineering Manager for production ML and real-time data platfor
 intro_card_title: "At a glance"
 intro_points:
   - "~90 million AIS signals processed daily"
-  - "Engineering Manager since 2022"
+  - "Engineering leadership at Vortexa since 2020"
   - "People, platform direction and operational reliability"
 layout: "page"
 icon: fa-id-card
@@ -21,7 +23,7 @@ permalink: /my-cv.html
       <div class="page-kicker">Profile</div>
       <h3>Engineering Manager for production ML and data platforms</h3>
       <p class="page-summary">
-        I lead the team responsible for Vortexa’s business-critical real-time AIS and ML infrastructure, processing approximately 90 million AIS signals/day. My work combines people development, technical direction, delivery and operational reliability. I became Engineering Manager in February 2022 after joining as a Senior ML Engineer in December 2020. The July 2026 team snapshot records six direct reports and a ten-person cross-functional team.
+        I lead the team responsible for Vortexa’s business-critical real-time AIS and ML infrastructure, processing approximately 90 million AIS signals/day. My work combines people development, technical direction, delivery and operational reliability. At Vortexa I have grown from senior engineering into engineering management, leading a cross-functional team across data science, data engineering, Product and domain analysis.
       </p>
       <ul class="page-pills">
         <li class="page-pill">👥 Team leadership</li>
@@ -78,9 +80,9 @@ permalink: /my-cv.html
         <li><strong>Estate:</strong> lead the team responsible for real-time AIS and ML infrastructure processing approximately 90 million AIS signals/day; the figure describes incoming signals, not model-inference volume.</li>
         <li><strong>ML delivery:</strong> led 0-to-1 research-to-production delivery for destination and arrival-time sequence/transformer models in PyTorch.</li>
         <li><strong>Evaluation:</strong> established batch/online model-evaluation and replay loops, analysed failure modes with domain experts and Product, and converted findings into model, data, and interface improvements.</li>
-        <li><strong>2026 delivery:</strong> led team delivery of production Kalman filtering, new destination models and more stable committed destination predictions, with fixes to ship-to-ship transfer and cargo-release prediction behaviour.</li>
+        <li><strong>Prediction quality:</strong> led team delivery of production Kalman filtering, new destination models and more stable committed destination predictions, with fixes to ship-to-ship transfer and cargo-release prediction behaviour.</li>
         <li><strong>Human oversight:</strong> enabled human-in-the-loop AIS noise-cleaning interventions and strengthened validation, replay, monitoring and prediction guardrails.</li>
-        <li><strong>Batch efficiency:</strong> led sharding, Polars adoption and I/O optimisation that reduced end-to-end batch latency by approximately 25%, including a key processing stage cut from over two hours to about 22 minutes. Established reusable patterns and end-to-end testing foundations for other engineers to extend.</li>
+        <li><strong>Batch efficiency:</strong> led sharding, Polars adoption and I/O optimisation that reduced end-to-end batch latency by approximately 25%, including a key processing stage cut from over two hours to about 22 minutes in the latest observed run. Established reusable patterns and end-to-end testing foundations for other engineers to extend.</li>
         <li><strong>Shared operational context:</strong> created a control page that makes system relationships, ownership, monitoring, alerts and schedules accessible to Product, analysts and engineers, replacing knowledge held only in individual mental maps.</li>
         <li><strong>Cross-team delivery:</strong> advanced synthetic vessel-position generation through implementation and UAT with a partner team; aligned destination-prediction expectations through cross-functional workshops.</li>
         <li><strong>Platform direction:</strong> led the Kafka Streams-to-Flink migration, enabling compute scaling independent of Kafka partitioning and improving operational visibility and maintainability; established shared on-call, runbooks and rollback/fallback practices.</li>
@@ -100,8 +102,7 @@ permalink: /my-cv.html
     <div class="page-panel">
       <h3>Career snapshot</h3>
       <ul class="page-timeline">
-        <li><strong>02/2022–present · Vortexa, London</strong><br>Engineering Manager / ML Systems Lead: people development, technical direction, delivery and operational reliability; six direct reports and a ten-person team in the July 2026 snapshot.</li>
-        <li><strong>12/2020–02/2022 · Vortexa, London</strong><br>Senior ML Engineer, before progressing into engineering management.</li>
+        <li><strong>12/2020–present · Vortexa, London</strong><br>Engineering Manager / ML Systems Lead: people development, technical direction, delivery and operational reliability; progressed from senior ML engineering.</li>
         <li><strong>04/2016–12/2020 · Data Reply, London</strong><br>Senior Consultant and first London spin-off consultant; grew from data scientist into ML engineer while supporting team growth, client delivery, mentoring, and project leadership across Vodafone, CNHi, and UBS.</li>
         <li><strong>2010–2016 · KCL, UCL, GSM, David Game College</strong><br>Teaching and academic roles across computing, AI, software, and data subjects.</li>
       </ul>

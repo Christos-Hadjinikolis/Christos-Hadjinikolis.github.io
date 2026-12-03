@@ -1,9 +1,11 @@
 ---
+description: "Explore Christos Hadjinikolis’s career across AI research, consulting, production machine learning and engineering management."
+seo_keywords: ["engineering leadership", "machine learning", "consulting", "data platforms", "career"]
 title: Professional Experience
 subtitle: How the scope evolved
 intro_theme: experience
 intro_kicker: "Narrative Timeline"
-intro_summary: "From research and teaching to industry consulting in 2016, then Engineering Manager at Vortexa from February 2022: how responsibility grew across people, technical direction and delivery."
+intro_summary: "From research and teaching to consulting and engineering management: a career spanning production ML, streaming platforms, people leadership and delivery."
 intro_card_title: "What This Page Tracks"
 intro_points:
   - "How the scope changed"
@@ -166,7 +168,7 @@ permalink: /experience.html
           <div class="experience-badge">Architecture · Delivery · People</div>
         </div>
         <p class="experience-hook">
-          I joined Vortexa as a Senior ML Engineer in December 2020 and became Engineering Manager in February 2022. I lead the team responsible for business-critical real-time AIS and ML infrastructure, with accountability for people development, technical direction, delivery and operational reliability. The July 2026 snapshot records six direct reports and a ten-person cross-functional team.
+          At Vortexa I progressed from senior ML engineering into engineering management. I lead the team responsible for business-critical real-time AIS and ML infrastructure, with accountability for people development, technical direction, delivery and operational reliability. The July 2026 snapshot records six direct reports and a ten-person cross-functional team.
         </p>
         <div class="experience-columns">
           <div class="experience-mini-panel">
@@ -182,7 +184,7 @@ permalink: /experience.html
           <div class="experience-mini-panel">
             <h5>Engineering decisions and outcomes</h5>
             <ul class="page-list">
-              <li>Real-time AIS and ML infrastructure processing approximately 90 million AIS signals/day (2026 review); this is an incoming-signal measure, not model-inference throughput.</li>
+              <li>Real-time AIS and ML infrastructure processing approximately 90 million AIS signals/day; this is an incoming-signal measure, not model-inference throughput.</li>
               <li>0-to-1 research-to-production delivery for destination and arrival-time sequence/transformer models in PyTorch.</li>
               <li>MLflow, model/data versioning, automated evaluation gates, replay, monitoring, and model-serving workflows.</li>
               <li>Batch/online model-evaluation and replay loops; failure-mode analysis with domain experts and Product to drive model, data, and interface improvements.</li>
@@ -190,7 +192,7 @@ permalink: /experience.html
               <li>Introduced local end-to-end tests and reusable data-access patterns, cutting a three-hour pipeline development feedback loop to under five minutes and reducing dependence on individual reviewers.</li>
               <li>Led team delivery of production Kalman filtering, new destination models and more stable committed destination predictions; addressed ship-to-ship transfer and cargo-release prediction inconsistencies.</li>
               <li>Enabled human-in-the-loop AIS noise-cleaning interventions and strengthened QA, replay and prediction guardrails.</li>
-              <li>Led batch-runtime optimisation through sharding, Polars adoption and I/O improvements: approximately 25% lower end-to-end latency, including a key stage reduced from over two hours to about 22 minutes. Established reusable patterns and end-to-end tests for other engineers to extend with fast feedback.</li>
+              <li>Led batch-runtime optimisation through sharding, Polars adoption and I/O improvements: approximately 25% lower end-to-end latency, including a key stage reduced from over two hours to about 22 minutes in the latest observed run. Established reusable patterns and end-to-end tests for other engineers to extend with fast feedback.</li>
               <li>Created a shared control page joining system flows and ownership with operational monitoring, alerts and schedules, making individual mental maps accessible to Product, analysts and engineers.</li>
               <li>Advanced synthetic vessel-position generation with a partner team through implementation and UAT.</li>
               <li>Introduced risk-based LLM-assisted engineering reviews with explicit required behaviour, validation, focused reviewer guidance and rollout considerations.</li>

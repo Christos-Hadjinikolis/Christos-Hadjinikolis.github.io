@@ -1,4 +1,6 @@
 ---
+description: "ML-Affairs: practical articles on production machine learning, streaming architecture, data engineering and reliable software."
+seo_keywords: ["ML engineering", "streaming", "data engineering", "observability", "software architecture"]
 layout: blog
 title: ML-Affairs Blog
 subtitle: Production notes on ML systems, streaming architectures, and the gap between research and reality

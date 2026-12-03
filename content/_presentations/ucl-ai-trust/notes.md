@@ -1,4 +1,6 @@
 ---
+description: "Speaker cues for Christos Hadjinikolis’s UCL presentation on trustworthy AI and accountability."
+seo_keywords: ["AI trust", "AI standards", "accountability"]
 layout: page
 hide: true
 title: Speaker cues

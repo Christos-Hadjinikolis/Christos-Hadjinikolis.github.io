@@ -1,4 +1,6 @@
 ---
+description: "Sources and visual credits for the UCL presentation Who Decides When AI Is Trustworthy?"
+seo_keywords: ["AI trust", "AI governance", "sources"]
 layout: page
 hide: true
 title: Sources and visual credits

@@ -1,4 +1,6 @@
 ---
+description: "A curated reading list on engineering judgement, machine learning, data systems and leadership."
+seo_keywords: ["engineering books", "machine learning", "software architecture", "leadership"]
 title: Reading List
 subtitle: Personal references, recurring influences, and things I still recommend
 layout: "page"
