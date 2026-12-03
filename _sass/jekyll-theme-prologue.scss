@@ -818,6 +818,12 @@
 
 	.blog-index-post.section-shell:not(.cover) header {
 		max-width: none;
+		text-align: center;
+
+		h2::before {
+			left: 50%;
+			transform: translateX(-50%);
+		}
 	}
 
 	.section-shell:not(.cover) p,
@@ -826,6 +832,11 @@
 		max-width: 50rem;
 		margin-left: auto;
 		margin-right: auto;
+	}
+
+	.blog-index-post.section-shell:not(.cover) .section-inner > p {
+		max-width: none;
+		text-align: center;
 	}
 
 	.section-shell:not(.cover) .image.featured {
