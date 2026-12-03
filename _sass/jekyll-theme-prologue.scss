@@ -1294,6 +1294,10 @@
 	}
 
 	.page-reading--cv .page-reading-hero__points li {
+		border-radius: 0.75rem;
+		min-width: 0;
+		overflow-wrap: anywhere;
+		padding: 0.7rem 0.9rem;
 		background: rgba(232, 178, 74, 0.12);
 		border-color: rgba(232, 178, 74, 0.18);
 	}
@@ -1525,6 +1529,9 @@
 	}
 
 	.cv-page {
+		.page-panel { min-width: 0; text-align: left; }
+		.page-actions .button { height: auto; line-height: 1.4; white-space: normal; text-align: center; }
+		.page-list li { padding-left: 0.15rem; margin-bottom: 0.8rem; }
 		.page-rule-list,
 		.page-list,
 		.page-timeline {

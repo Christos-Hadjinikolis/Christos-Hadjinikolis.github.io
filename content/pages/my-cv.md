@@ -1,14 +1,14 @@
 ---
 title: My CV
-subtitle: Engineering Manager Snapshot
+subtitle: Engineering leadership · production ML · real-time data
 intro_theme: cv
-intro_kicker: "Curated Overview"
+intro_kicker: "Engineering leadership"
 intro_summary: "Engineering Manager for production ML and real-time data platforms: people development, reliable predictions and shared operational understanding."
-intro_card_title: "What To Remember"
+intro_card_title: "At a glance"
 intro_points:
-  - "Real-time AIS and ML infrastructure processing approximately 90 million signals/day"
-  - "Engineering Manager since February 2022; industry experience since 2016"
-  - "Team development, prediction stability and shared operational visibility"
+  - "~90 million AIS signals processed daily"
+  - "Engineering Manager since 2022"
+  - "People, platform direction and operational reliability"
 layout: "page"
 icon: fa-id-card
 icon_image: assets/images/site/icons/cv.svg
@@ -18,7 +18,7 @@ permalink: /my-cv.html
 <div class="page-shell cv-page">
   <section class="page-hero">
     <div class="page-panel page-panel--tinted">
-      <div class="page-kicker">🧠 Positioning</div>
+      <div class="page-kicker">Profile</div>
       <h3>Engineering Manager for production ML and data platforms</h3>
       <p class="page-summary">
         I lead the team responsible for Vortexa’s business-critical real-time AIS and ML infrastructure, processing approximately 90 million AIS signals/day. My work combines people development, technical direction, delivery and operational reliability. I became Engineering Manager in February 2022 after joining as a Senior ML Engineer in December 2020. The July 2026 team snapshot records six direct reports and a ten-person cross-functional team.
@@ -32,9 +32,9 @@ permalink: /my-cv.html
         <li class="page-pill">🏛️ AI standards</li>
       </ul>
       <div class="page-actions">
-        <a href="{{ '/catch-up/' | relative_url }}" class="button">Book a Catch-up</a>
-        <a href="{{ '/assets/pdfs/cv.pdf' | relative_url }}" class="button scrolly">Download PDF CV · December 2026</a>
-        <a href="{{ '/experience.html' | relative_url }}" class="button scrolly">Open Experience Timeline</a>
+        <a href="{{ '/catch-up/' | relative_url }}" class="button">Get in touch</a>
+        <a href="{{ '/assets/pdfs/cv.pdf' | relative_url }}" class="button scrolly">Download CV (PDF)</a>
+        <a href="{{ '/experience.html' | relative_url }}" class="button scrolly">Experience timeline</a>
       </div>
     </div>
 
@@ -42,7 +42,7 @@ permalink: /my-cv.html
       <figure class="page-panel-image page-panel-image--wide">
         <img src="{{ 'assets/images/pages/cv/big-data-london-2018-cv.jpeg' | relative_url }}" alt="Christos Hadjinikolis presenting at Big Data London in 2018" loading="lazy" />
       </figure>
-      <h3>🧭 What I Actually Do</h3>
+      <h3>How I work</h3>
       <ul class="page-rule-list">
         <li>
           <strong>Build and manage technical teams</strong>
@@ -70,9 +70,9 @@ permalink: /my-cv.html
 
   <section class="page-grid">
     <div class="page-panel">
-      <h3>📌 Evidence Behind The CV</h3>
+      <h3>Selected impact</h3>
       <ul class="page-list">
-        <li><strong>People:</strong> six direct reports and leadership of a ten-person cross-functional team (July 2026 snapshot). Retained the full team and supported every member’s promotion or progression in the July 2026 team snapshot.</li>
+        <li><strong>People:</strong> six direct reports and leadership of a ten-person cross-functional team; retained the full team and supported each member’s promotion or progression (July 2026 snapshot).</li>
         <li><strong>Hiring and growth:</strong> hiring manager for six roles over time; shaped hiring, system-design interviews, onboarding and mentoring as Data Production grew from four to more than thirty people.</li>
         <li><strong>Delivery:</strong> cut a three-hour pipeline development feedback loop to under five minutes through local end-to-end tests and reusable data-access patterns.</li>
         <li><strong>Estate:</strong> lead the team responsible for real-time AIS and ML infrastructure processing approximately 90 million AIS signals/day; the figure describes incoming signals, not model-inference volume.</li>
@@ -88,7 +88,7 @@ permalink: /my-cv.html
     </div>
 
     <div class="page-panel">
-      <h3>🧪 Applied AI & Tooling</h3>
+      <h3>Selected engineering work</h3>
       <ul class="page-list">
         <li><strong>Promet:</strong> personal project exploring local AI assistant runtimes, voice, tool execution, approval boundaries, durable state and trace/replay workflows.</li>
         <li><strong><a href="https://pypi.org/project/skeleton-replay/">skeleton-replay</a>:</strong> public Python tooling that turns script/pytest runs into traces, architecture snapshots, workflow evidence, and replayable reports for review, debugging, onboarding, and LLM-assisted code understanding.</li>
@@ -98,7 +98,7 @@ permalink: /my-cv.html
     </div>
 
     <div class="page-panel">
-      <h3>📚 Career Snapshot</h3>
+      <h3>Career snapshot</h3>
       <ul class="page-timeline">
         <li><strong>02/2022–present · Vortexa, London</strong><br>Engineering Manager / ML Systems Lead: people development, technical direction, delivery and operational reliability; six direct reports and a ten-person team in the July 2026 snapshot.</li>
         <li><strong>12/2020–02/2022 · Vortexa, London</strong><br>Senior ML Engineer, before progressing into engineering management.</li>
@@ -108,7 +108,7 @@ permalink: /my-cv.html
     </div>
 
     <div class="page-panel">
-      <h3>🏛️ Standards & Research</h3>
+      <h3>Standards & research</h3>
       <ul class="page-list">
         <li><strong>Since 10/2024 · UCL</strong><br>Associate Researcher helping students connect AI standards, the AI Act, auditability, explainability, and practical AI adoption.</li>
         <li><strong>Since 2021 · ISO/CEN-CENELEC JTC 21 WG3</strong><br>Committee Expert Member contributing to AI standards aligned with EU policy and international norms, with emphasis on auditability, model/data versioning, explainability, and safer adoption.</li>
@@ -116,7 +116,7 @@ permalink: /my-cv.html
     </div>
 
     <div class="page-panel">
-      <h3>📐 Core Principles</h3>
+      <h3>Engineering principles</h3>
       <ul class="page-list">
         <li><strong>Production is the only truth.</strong></li>
         <li><strong>Models need evaluation, replay, monitoring, and graceful failure paths.</strong></li>
@@ -126,7 +126,7 @@ permalink: /my-cv.html
     </div>
 
     <div class="page-panel">
-      <h3>🎙️ Talks & Interviews</h3>
+      <h3>Talks & interviews</h3>
       <ul class="page-list">
         <li><strong>2023</strong> Agile in Action podcast interview on the Vortexa journey and agile data science.</li>
         <li><strong>2022</strong> ODSC talk on <a href="https://pypi.org/project/dynamicio/"><em>dynamicio</em></a>, a published PyPI library for abstracting I/O in ML systems.</li>
@@ -137,7 +137,7 @@ permalink: /my-cv.html
     </div>
 
     <div class="page-panel">
-      <h3>🎓 Education & Credentials</h3>
+      <h3>Education & credentials</h3>
       <ul class="page-list">
         <li><strong>Ph.D. in Computer Science · King’s College London</strong><br>Persuasion dialogues, opponent modelling, knowledge graphs, Bayesian techniques, and formal semantics.</li>
         <li><strong>Diploma (BEng) in Computer Engineering · University of Thessaly</strong><br>Polytechnic training with a strong focus on mathematics and artificial intelligence.</li>
