@@ -1534,10 +1534,12 @@
 
 	.cv-page {
 		.page-panel { min-width: 0; text-align: left; }
-		.page-hero { align-items: start; }
-		.cv-portrait-panel { padding: 0.8rem; }
-		.cv-portrait-panel .page-panel-image { margin: 0; }
-		.cv-portrait-panel .page-panel-image img { aspect-ratio: 4 / 3; }
+		.page-hero { align-items: stretch; }
+		.cv-portrait-panel { display: flex; padding: 0.8rem; }
+		.cv-portrait-panel .page-panel-image { display: flex; flex: 1; margin: 0; }
+		.cv-portrait-panel .page-panel-image img { height: 100%; min-height: 22rem; object-position: center top; }
+		.page-pills { gap: 0.35rem; }
+		.page-pill { font-size: 0.8rem; line-height: 1.35; padding: 0.35rem 0.55rem; }
 		.cv-working-principles { margin-bottom: 1.5rem; }
 		.cv-working-principles .page-rule-list {
 			display: grid;
@@ -1547,12 +1549,14 @@
 		.cv-working-principles .page-rule-list li + li { margin-top: 0; }
 		.cv-content-grid { display: block; columns: 2; column-gap: 1.5rem; }
 		.cv-content-grid > .page-panel { break-inside: avoid; margin-bottom: 1.5rem; }
+		.cv-content-grid > .page-panel:last-child { column-span: all; margin-bottom: 0; }
 		@media screen and (max-width: 980px) {
 			.cv-content-grid { columns: 1; }
+			.cv-portrait-panel .page-panel-image img { height: auto; min-height: 0; }
 			.cv-working-principles .page-rule-list { grid-template-columns: 1fr; }
 		}
 
-		.page-actions .button { height: auto; line-height: 1.4; white-space: normal; text-align: center; }
+		.page-actions .button { font-size: 0.78rem; height: auto; line-height: 1.4; white-space: normal; text-align: center; }
 		.page-list li { padding-left: 0.15rem; margin-bottom: 0.8rem; }
 		.page-rule-list,
 		.page-list,
