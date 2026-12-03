@@ -36,6 +36,6 @@ layout: default
 		{%- capture _tldr -%}{%- include post_tldr.html post=_post compact=true -%}{%- endcapture -%}
 		{%- capture _link -%}<a href="{{- _post.url | relative_url -}}">read more</a>{%- endcapture -%}
 		{%- assign _content = _summary | append: _tldr | append: _link -%}
-		{%- include section.html title=_title subtitle=_subtitle content=_content -%}
+		{%- include section.html title=_title subtitle=_subtitle content=_content section_class="blog-index-post" -%}
 	{%- endfor -%}
 </div>

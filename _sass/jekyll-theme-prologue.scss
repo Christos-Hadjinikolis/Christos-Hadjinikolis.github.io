@@ -816,6 +816,10 @@
 		}
 	}
 
+	.blog-index-post.section-shell:not(.cover) header {
+		max-width: none;
+	}
+
 	.section-shell:not(.cover) p,
 	.section-shell:not(.cover) ul,
 	.section-shell:not(.cover) ol {

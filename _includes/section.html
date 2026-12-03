@@ -38,7 +38,7 @@
 	{%- endcapture -%}
 {%- endif -%}
 
-<section id="{{- _slug -}}" class="{{ _class }} section-shell section-shell--{{- _slug -}}">
+<section id="{{- _slug -}}" class="{{ _class }} section-shell section-shell--{{- _slug -}}{% if include.section_class %} {{ include.section_class }}{% endif %}">
   {{- _photo -}}
   <div class="container section-inner">
     {{- _heading -}}
