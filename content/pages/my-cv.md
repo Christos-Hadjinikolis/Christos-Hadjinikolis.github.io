@@ -9,7 +9,7 @@ intro_summary: "Engineering Manager for production ML and real-time data platfor
 intro_card_title: "At a glance"
 intro_points:
   - "~90 million AIS signals processed daily"
-  - "Engineering leadership at Vortexa since 2020"
+  - "Engineering leadership across ML and data systems"
   - "People, platform direction and operational reliability"
 layout: "page"
 icon: fa-id-card
