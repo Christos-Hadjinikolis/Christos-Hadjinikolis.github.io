@@ -41,10 +41,9 @@ This is a hard problem to solve because neither the code, the documentation nor 
 
 <blockquote class="blog-pullquote"><p>A company should not need a particular engineer to be online to understand how its data gets to a customer.</p></blockquote>
 
-<figure class="ec-art-slot" aria-label="Illustration placeholder: reconstructing the system again">
-  <div class="ec-art-slot__label">Ninja scene 01 · the recurring investigation</div>
-  <p>Your familiar ninja engineer at a desk covered with repository windows, a service catalogue, a detailed lineage chart and alert screens. Teammates each offer a different map fragment. A customer screen is visible across the room, but the path from incoming data to that screen is missing.</p>
-  <figcaption>All the pieces are available. Someone still has to reconstruct the system.</figcaption>
+<figure class="blog-figure ec-illustration">
+  <img src="{{ '/assets/images/posts/2026/engineering-control-page/tracing-broken-system-map.png' | relative_url }}" alt="A ninja engineer and colleagues piece together fragments of a dataflow map, with the connection to the customer screen missing." loading="lazy" />
+  <figcaption class="blog-figure__caption">All the pieces are available. Someone still has to reconstruct the system.</figcaption>
 </figure>
 
 ## Why The Tools Still Leave A Gap
