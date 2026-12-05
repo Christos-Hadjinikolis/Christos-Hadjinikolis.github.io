@@ -29,6 +29,8 @@ A customer asks why a number changed. You know it came through your data platfor
 
 You start with a repository. Then another. Then a dashboard, an Airflow DAG, a Slack thread, and eventually someone who remembers why a particular transformation exists. By the time you have reconstructed the path, the original question has become an investigation of the system itself.
 
+What if the first place you looked already showed the path to the customer, its owners, its current health and the evidence behind its hand-offs? That is what I want from a **control page**. In this post I will show you a fictional, interactive example, then explain the model, the trade-offs and the agents that help people ask questions and keep the map current.
+
 Everyone knows something. A few people know a lot. The complete system exists somewhere between their heads.
 
 I have encountered this across companies over many years as an engineer. As systems grow, understanding them becomes a separate job. We ask developers to change code and, increasingly, to understand the architecture that surrounds it. Yet each investigation starts by piecing together knowledge the organisation already has, but cannot readily see.
@@ -46,18 +48,6 @@ This is a hard problem to solve because neither the code, the documentation nor 
   <figcaption class="blog-figure__caption">All the pieces are available. Someone still has to reconstruct the system.</figcaption>
 </figure>
 
-## Why The Tools Still Leave A Gap
-
-We have good tools for parts of this problem. The difficulty is the view we need across them.
-
-**Backstage** gives us a software catalogue, ownership and a [graph of entities and relationships](https://backstage.io/docs/features/software-catalog/creating-the-catalog-graph/). Calling it a collection of links would undersell it. But a generic [`dependsOn` relationship](https://backstage.io/docs/features/software-catalog/well-known-relations/) does not by itself explain what data moves, in which direction, at what cadence, or when a result becomes customer-visible. Backstage can host richer views through integrations and plugins; somebody still has to model and assemble that dataflow.
-
-**OpenMetadata** provides [table and column lineage](https://docs.open-metadata.org/v1.12.x/how-to-guides/guide-for-data-users/data-asset-tabs), alongside [domains and data products](https://docs.open-metadata.org/latest/how-to-guides/data-governance/domains-%26-data-products). That detail is valuable when investigating a field. For the question “how does this whole service get its data?”, starting among hundreds of tables and columns can put me at the wrong level of detail. I want to see the systems and their hand-offs first, then drill down.
-
-Monitoring adds another view. An alert can identify a failing worker while leaving me to establish which outputs are affected, whether serving still has a usable snapshot, and who owns the next hand-off.
-
-The missing piece is often a **bird's-eye flowchart from ingestion to the front end**: enough abstraction to follow the business path, with enough evidence to inspect each step. Those tools can supply its foundations. Installing them does not automatically produce that shared view.
-
 ## Different Roles Keep Rebuilding The Same Picture
 
 Engineers need to follow data across system boundaries without opening every implementation first. Operations and on-call teams need that same path with a different question: **what is down, what needs attention, and what might be affected next?**
@@ -74,12 +64,26 @@ The commerce example below is entirely fictional; its topology, rules and operat
 
 ## Try The Shape Of It
 
-The demo opens with a **streaming failure**: the critical badge sits on Order normaliser, while downstream components show potential impact. The unaffected batch branch keeps moving. Health and schedule labels are on the map; hover or focus a component for context, or select it for details. Switch to **Healthy system** to see both paths animate. Motion illustrates the topology, rather than measured traffic.
+The demo opens with a **streaming failure**: Order normaliser has a critical badge and downstream components show possible impact. The batch branch is still running.
+
+Start with the question an on-call engineer would ask: **is the customer-facing result unavailable, or merely at risk of becoming stale?** Select the failing component to inspect its owner and operational context, then follow the path to serving. The map helps you locate what to investigate; the connections alone do not establish customer impact. Switch to **Healthy system** to see both paths animate. The motion illustrates the topology, rather than measured traffic.
 
 <div class="ec-demo-wrap">
   <iframe class="ec-demo-frame" src="{{ '/assets/demos/engineering-control-page/index.html' | relative_url }}" title="Interactive fictional data platform control page with Lambda and Kappa architectures, alerts, schedules and lineage" loading="lazy"></iframe>
 </div>
 <p class="ec-demo-caption"><a href="{{ '/assets/demos/engineering-control-page/index.html' | relative_url }}" target="_blank" rel="noopener">Open the animated example in a full tab</a>. Try the DAG timetable modes, hover cards and “From API to screen” inspector. All statuses are simulated; this page makes no production API calls. The question panel shows curated examples, not an AI service. Animation can be paused and respects reduced-motion preferences.</p>
+
+## Why The Tools Still Leave A Gap
+
+We have good tools for parts of this problem. The difficulty is the view we need across them.
+
+**Backstage** gives us a software catalogue, ownership and a [graph of entities and relationships](https://backstage.io/docs/features/software-catalog/creating-the-catalog-graph/). Calling it a collection of links would undersell it. But a generic [`dependsOn` relationship](https://backstage.io/docs/features/software-catalog/well-known-relations/) does not by itself explain what data moves, in which direction, at what cadence, or when a result becomes customer-visible. Backstage can host richer views through integrations and plugins; somebody still has to model and assemble that dataflow.
+
+**OpenMetadata** provides [table and column lineage](https://docs.open-metadata.org/v1.12.x/how-to-guides/guide-for-data-users/data-asset-tabs), alongside [domains and data products](https://docs.open-metadata.org/latest/how-to-guides/data-governance/domains-%26-data-products). That detail is valuable when investigating a field. For the question “how does this whole service get its data?”, starting among hundreds of tables and columns can put me at the wrong level of detail. I want to see the systems and their hand-offs first, then drill down.
+
+Monitoring adds another view. An alert can identify a failing worker while leaving me to establish which outputs are affected, whether serving still has a usable snapshot, and who owns the next hand-off.
+
+The missing piece is often a **bird's-eye flowchart from ingestion to the front end**: enough abstraction to follow the business path, with enough evidence to inspect each step. Those tools can supply its foundations. Installing them does not automatically produce that shared view.
 
 ## Start With A Small, Explicit Model
 
@@ -283,6 +287,12 @@ Budget for repository reads, model calls, API polling, review and integration up
   <img src="{{ '/assets/images/posts/2026/engineering-control-page/maintaining-the-map.png' | relative_url }}" alt="Ninja engineers review a proposed missing node against a source-code reference while colleagues consult the system map." loading="lazy" />
   <figcaption class="blog-figure__caption">The system changes. Keeping the shared picture current is part of the work.</figcaption>
 </figure>
+
+## When Is This Worth Building?
+
+If your system fits in one team's head and a dashboard answers the questions you actually receive, another map may be work you do not need. Start considering one when the same investigations repeatedly cross team or repository boundaries, when a hand-off has no obvious owner, or when local improvements do not reliably improve time to a customer-visible result.
+
+The cost is real: someone must own the model, maintain mappings, handle stale or missing data, pay for integrations and review proposed changes. An agent reduces some of that work; it does not remove the need for an accountable owner. Start small enough that the people responsible can keep the first path trustworthy.
 
 ## Start With One End-To-End Path
 
