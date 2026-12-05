@@ -23,15 +23,15 @@ tldr_takeaways: ["One resource definition can select different backends for each
 
 <!-- WORKING DRAFT: unpublished. Confirm the public v12 release and documentation URLs before publication. -->
 
-In [my 2022 post]({{ '/2022/05/31/dynamicio-at-ODSC.html' | relative_url }}), I described a familiar ML engineering problem: you inherit a notebook, turn it into a pipeline, and discover how much of the work is about reading data, checking it and getting it to the right place. I argued that wrapping I/O could give us a cleaner boundary—and a way to run local regression tests without waiting for an entire cloud pipeline.
-
-That idea has found a new urgency. You ask a <span class="blog-highlight blog-highlight--agent">coding agent</span> to optimise a data pipeline. Make it faster. Reduce its memory footprint. It changes a few joins, rearranges some transformations, and the unit tests pass.
+You ask a <span class="blog-highlight blog-highlight--agent">coding agent</span> to optimise a data pipeline. Make it faster. Reduce its memory footprint. It changes a few joins, rearranges some transformations, and the unit tests pass.
 
 But does the pipeline still produce the right data?
 
 The answer may depend on several tasks running in the right order, on assumptions about the input, and on what is written at the other end. If the only convincing way to check is to deploy a <span class="blog-highlight blog-highlight--graph">DAG</span> and wait hours for a cloud run, the agent can make changes much faster than you can trust them.
 
-This is why I want to revisit <span class="blog-highlight blog-highlight--dynamicio">DynamicIO</span>. In 2022, I called it a pandas I/O wrapper. Version 12 adds a Polars engine alongside pandas, and the original idea has grown with it: give the pipeline a dependable boundary around its data, so people and agents can get useful feedback locally.
+In [my 2022 post]({{ '/2022/05/31/dynamicio-at-ODSC.html' | relative_url }}), I argued that wrapping I/O could make ML pipelines easier to test and maintain. I called <span class="blog-highlight blog-highlight--dynamicio">DynamicIO</span> a pandas I/O wrapper then. Version 12 adds a Polars engine alongside pandas, and the original idea has found new urgency: give the pipeline a dependable boundary around its data, so people and agents can get useful feedback locally.
+
+If you write pipeline code, you can use this boundary to test a real change before deploying it. If you also design the system around that code, the same boundary makes environments, data agreements and migration choices explicit. In practice, those are often the same engineer.
 
 <figure class="blog-figure blog-figure--wide blog-figure--dynamicio">
   <img src="{{ 'assets/images/posts/2026/dynamicio-12-polars/dynamicio-banner.png' | relative_url }}" alt="DynamicIO banner showing a pandas panda and a Polars polar bear working together over tabular data with a Pandera checklist." loading="lazy" />
@@ -167,7 +167,25 @@ Once the local resources and characteristic inputs exist, the workflow becomes c
 4. Run the unit tests and the local pipeline test again. Inspect any difference before accepting it.
 5. Measure performance separately on a representative workload, then run the cloud and integration checks appropriate to the change.
 
-The [local testing guide](https://dynamicio.readthedocs.io/en/latest/guides/testing-pipelines/) shows how `ExpectedOutputs` checks generated files against references and reports mismatches. Its defaults, including floating-point tolerances and whether row order matters, are configurable. Choose them to match the contract: a comparison that ignores a meaningful ordering change is no better than a test that never ran.
+The [local testing guide](https://dynamicio.readthedocs.io/en/latest/guides/testing-pipelines/) shows the actual pattern. In the demo, the local output definitions point to expected files; the test runs the pipeline tasks in order and asks `ExpectedOutputs` to check them:
+
+```python
+import asyncio
+
+from demo.pandas.src import staging_output_config, transform_output_config
+from demo.pandas.src.runners import staging, transform
+from dynamicio.testharness import ExpectedOutputs
+
+
+def test_pipeline():
+    with ExpectedOutputs() as outputs:
+        staging.main()
+        asyncio.run(transform.main())
+        outputs.check_all(staging_output_config)
+        outputs.check_all(transform_output_config)
+```
+
+The harness reports mismatches together and retains failed outputs for inspection. Its comparison rules, including floating-point tolerances and whether row order matters, are configurable. Choose them to match the contract: a comparison that ignores a meaningful ordering change is no better than a test that never ran. Review your expected files; updating them automatically after a failure can turn a regression into the new baseline.
 
 This is particularly useful for agent-assisted work. The agent gets a repeatable command and a failure it can inspect; the reviewer gets an output comparison grounded in known examples. A passing sample test is evidence, not proof of production equivalence. It won't expose every distribution shift, cloud failure, concurrency issue or performance bottleneck.
 
@@ -182,7 +200,7 @@ The first DynamicIO post described a pandas wrapper. Version 12 keeps pandas as 
 
 The Polars engine also introduces lazy `scan()` and `sink()` operations. With supported CSV and Parquet scans, filters and selections can be included in a plan before collection. There is a trade-off to understand: `scan()` does **not** run DynamicIO validations or log metrics, and cast failures can surface when the plan is collected. Write-side `sink()` runs validations and metrics. Decide explicitly where your checks belong.
 
-The migration tooling can generate Polars models from pandas models and report work needing attention, such as custom checks, indexes and unsupported resource options. Transformation code and resource definitions still need review. The [Polars engine guide](https://dynamicio.readthedocs.io/en/latest/guides/polars-engine/) covers setup, supported resources, migration and limitations.
+The migration tooling can generate Polars models from pandas models and report work needing attention, such as custom checks, indexes and unsupported resource options. Transformation code and resource definitions still need review. Even teams staying on pandas should check the version 12 upgrade notes: Python 3.11 or later is required, writes now cast before validation and metrics, and some missing-column errors have changed. The [Polars engine guide](https://dynamicio.readthedocs.io/en/latest/guides/polars-engine/) covers setup, supported resources, migration and limitations.
 
 There is more here than the dataframe engine. DynamicIO supports a range of storage and service interactions—including S3, Postgres, Athena and Kafka—with capabilities varying by engine and operation. Consult the [sources and formats guide](https://dynamicio.readthedocs.io/en/latest/guides/sources-and-formats/) and the Polars guide for the exact read/write support. Improvements to these paths matter because the practical cost of a pipeline often lives at its boundaries as well as in its transformations.
 
@@ -192,6 +210,6 @@ Pick a pipeline whose changes currently require a long wait for feedback. Identi
 
 The [quickstart](https://dynamicio.readthedocs.io/en/latest/getting-started/quickstart/) is a place to begin, and the [pipeline examples](https://dynamicio.readthedocs.io/en/latest/examples/pipelines/) show the pattern in both engines.
 
-The goal is not to make an agent write more code. It is to make each change easier to evaluate. With a useful local feedback loop and a clear I/O boundary, faster iteration can finally mean faster learning—not just faster edits.
+The point is to make each change easier to evaluate. Give the engineer and the agent a safe, useful loop; keep the data contract visible; and measure the improvement that matters. Then a faster edit has a chance to become a faster, more dependable pipeline.
 
 <!-- DISCUSSION: Add a first-hand example of the migration and any reviewed benchmark or local-versus-cloud timing. Confirm which AWS and service optimisations can be described publicly. -->

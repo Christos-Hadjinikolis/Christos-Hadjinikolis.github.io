@@ -23,15 +23,15 @@ tldr_takeaways: ["Map interfaces and feedback loops, not just the forward path",
 <link rel="stylesheet" href="{{ '/assets/css/engineering-control-article.css' | relative_url }}" />
 <script src="{{ '/assets/js/engineering-control-article.js' | relative_url }}" defer></script>
 
-<div class="ec-draft-note"><strong>Branch preview · artwork pending.</strong> The interactive example is complete. The ninja scenes below are intentional placeholders for the final illustrations.</div>
+<div class="ec-draft-note"><strong>Branch preview.</strong> The interactive example and illustrations are ready for feedback; this is still a working draft.</div>
 
-Ask a growing engineering team where a customer-facing number comes from.
+A customer asks why a number changed. You know it came through your data platform—but which pipeline produced it, which data did it use, and who owns the next hand-off?
 
-You will probably get a repository name. Then another repository name. Then a dashboard, an Airflow DAG, a Slack thread, and eventually the name of someone who remembers why a particular transformation exists.
+You start with a repository. Then another. Then a dashboard, an Airflow DAG, a Slack thread, and eventually someone who remembers why a particular transformation exists. By the time you have reconstructed the path, the original question has become an investigation of the system itself.
 
 Everyone knows something. A few people know a lot. The complete system exists somewhere between their heads.
 
-I have encountered this across companies over many years as an engineer. As systems grow, understanding them becomes a separate job. Every investigation starts by piecing together knowledge that the organisation already has, but cannot readily see.
+I have encountered this across companies over many years as an engineer. As systems grow, understanding them becomes a separate job. We ask developers to change code and, increasingly, to understand the architecture that surrounds it. Yet each investigation starts by piecing together knowledge the organisation already has, but cannot readily see.
 
 Distributed systems make this particularly hard. A transformation lives in one repo, its orchestration in another, and the service consuming its output belongs to a different team. Individually, those boundaries can make sense. Collectively, they scatter the explanation of how the business works. A monorepo can hide the same fragmentation behind directories instead of repository URLs.
 
@@ -66,9 +66,11 @@ Architects need to see where latency accumulates, where dependencies make change
 
 These are different decisions resting on the same missing context. Each team reconstructing its own version is expensive, and those versions drift apart. The company pays through interruptions, duplicated work and changes made without seeing their consequences for the product.
 
+If you build or own data systems, this post is about a practical way to make that work easier: a shared map you can use to investigate a problem, understand a boundary and decide where to improve the whole path.
+
 That is the problem I have been building a **control page** to address. It brings the system flow, ownership, alerts, schedules and source evidence together, with detail available when you select a component. More recently, making the feedback loops and the interfaces between teams visible has changed the conversation: I can finally look at the production pipeline as a connected system and ask where an improvement would matter end to end. I use “control” in the sense of a control room: the first version can be entirely read-only, with recovery actions staying in their existing tools.
 
-The following commerce example is entirely fictional; its topology, rules and operational values illustrate the pattern.
+The commerce example below is entirely fictional; its topology, rules and operational values illustrate the pattern. You can try it before we look at how to build the underlying model.
 
 ## Try The Shape Of It
 
@@ -201,10 +203,9 @@ Keep proposed topology separate from observed topology. Showing the two side by 
 
 For a growing company, this reduces the coordination required for each change. A lead can find an existing transformation before funding a duplicate. An architect can distinguish a compute bottleneck from a publication delay. An on-call engineer can start with the affected product path instead of broadcasting “who knows this system?” People still need expertise; the map makes it easier to apply.
 
-<figure class="ec-art-slot" aria-label="Illustration placeholder: different decisions on one shared map">
-  <div class="ec-art-slot__label">Ninja scene 02 · one map, several decisions</div>
-  <p>Ninja teammates around one bird's-eye map connecting incoming events to a customer screen. One investigates an amber alert, one examines a bottleneck, and another points out an existing component that a proposed service could reuse. Keep the same map central to all three conversations.</p>
-  <figcaption>Incident response, architecture and reuse start from the same shared context.</figcaption>
+<figure class="blog-figure ec-illustration">
+  <img src="{{ '/assets/images/posts/2026/engineering-control-page/shared-route.png' | relative_url }}" alt="Three ninja engineers use the same dataflow map to investigate an alert, a bottleneck and a possible reusable component." loading="lazy" />
+  <figcaption class="blog-figure__caption">Incident response, architecture and reuse start from the same shared context.</figcaption>
 </figure>
 
 ## Lineage Becomes A Question You Can Follow
@@ -261,17 +262,16 @@ Bound its permissions to the task. It needs to read source and propose changes t
 
 Budget for repository reads, model calls, API polling, review and integration upkeep. Change detection and caching help contain the cost.
 
-<figure class="ec-art-slot" aria-label="Illustration placeholder: an agent maintaining the map">
-  <div class="ec-art-slot__label">Ninja scene 03 · agent maintenance</div>
-  <p>An assistant ninja notices that a newly added repository has left a gap in the shared wall map. It offers a patch with a source-code reference for the engineer to review; the rest of the team continues using the map.</p>
-  <figcaption>The system changes. Keeping the shared picture current is part of the work.</figcaption>
+<figure class="blog-figure ec-illustration">
+  <img src="{{ '/assets/images/posts/2026/engineering-control-page/maintaining-the-map.png' | relative_url }}" alt="Ninja engineers review a proposed missing node against a source-code reference while colleagues consult the system map." loading="lazy" />
+  <figcaption class="blog-figure__caption">The system changes. Keeping the shared picture current is part of the work.</figcaption>
 </figure>
 
 ## Start With One End-To-End Path
 
 Pick one customer-visible result. Map its producers, resources, transformations, feedback loops and serving boundary, with owners and source locations. Make the hand-offs between teams explicit, then follow a representative run and record the waits as well as the work. Connect one monitoring adapter and the relevant DAGs. You do not need every repository cloned before that path becomes useful.
 
-Ask a colleague unfamiliar with that path to use the page: find its owner, explain a hand-off, locate a transformation and distinguish an idle job from a failed one. If they need your narration, improve the model before adding boxes.
+Ask a colleague unfamiliar with that path to use the page: find its owner, explain a hand-off, locate a transformation and distinguish an idle job from a failed one. Then ask where the path waits and which proposed change could shorten the time to the customer. If they need your narration, improve the model before adding boxes.
 
 Measure whether it helps: time to identify the owner and affected path, time to locate a business rule, and recurring questions that still require a senior engineer. Expand where those investigations expose a gap. Add observed lineage and maintenance automation as the shared model earns its place.
 
