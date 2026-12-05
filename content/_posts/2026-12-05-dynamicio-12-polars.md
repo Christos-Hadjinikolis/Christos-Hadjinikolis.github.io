@@ -27,14 +27,14 @@ The answer may depend on several tasks running in the right order, on assumption
 
 This is why I want to revisit <span class="blog-highlight blog-highlight--dynamicio">DynamicIO</span>. In 2022, I called it a pandas I/O wrapper. Version 12 adds a Polars engine alongside pandas, and the original idea has grown with it: give the pipeline a dependable boundary around its data, so people and agents can get useful feedback locally.
 
-<figure class="blog-figure blog-figure--wide">
+<figure class="blog-figure blog-figure--wide blog-figure--dynamicio">
   <img src="{{ 'assets/images/posts/2026/dynamicio-12-polars/dynamicio-banner.png' | relative_url }}" alt="DynamicIO banner showing a pandas panda and a Polars polar bear working together over tabular data with a Pandera checklist." loading="lazy" />
   <figcaption class="blog-figure__caption">DynamicIO 12 brings pandas and Polars to the same I/O boundary, with schema contracts built around Pandera.</figcaption>
 </figure>
 
 > An agent can iterate only as fast as the feedback loop you give it.
 
-<figure class="blog-figure blog-figure--wide">
+<figure class="blog-figure blog-figure--wide blog-figure--dynamicio">
   <img src="{{ 'assets/images/posts/2026/dynamicio-12-polars/feedback-gap.png' | relative_url }}" alt="A ninja engineer, panda and polar bear inspect a code change while a cloud pipeline waits beneath a large clock." loading="lazy" />
   <figcaption class="blog-figure__caption">A change can take seconds. Finding out whether the pipeline still works can take much longer.</figcaption>
 </figure>
@@ -104,7 +104,7 @@ The details differ across those resources, and you still need to ensure they rep
 
 See the [resource definitions guide](https://dynamicio.readthedocs.io/en/latest/guides/resource-definitions/) and the [example pipelines](https://dynamicio.readthedocs.io/en/latest/examples/pipelines/) for the configuration and project structure.
 
-<figure class="blog-figure blog-figure--wide">
+<figure class="blog-figure blog-figure--wide blog-figure--dynamicio">
   <img src="{{ 'assets/images/posts/2026/dynamicio-12-polars/io-boundary.png' | relative_url }}" alt="A ninja engineer uses a local dataset while a panda operates an I/O switch between the pipeline and cloud data resources." loading="lazy" />
   <figcaption class="blog-figure__caption">One I/O boundary connects the same pipeline to local samples or cloud resources, according to the selected environment.</figcaption>
 </figure>
@@ -165,7 +165,7 @@ The [local testing guide](https://dynamicio.readthedocs.io/en/latest/guides/test
 
 This is particularly useful for agent-assisted work. The agent gets a repeatable command and a failure it can inspect; the reviewer gets an output comparison grounded in known examples. A passing sample test is evidence, not proof of production equivalence. It won't expose every distribution shift, cloud failure, concurrency issue or performance bottleneck.
 
-<figure class="blog-figure blog-figure--wide">
+<figure class="blog-figure blog-figure--wide blog-figure--dynamicio">
   <img src="{{ 'assets/images/posts/2026/dynamicio-12-polars/local-feedback-loop.png' | relative_url }}" alt="A ninja engineer, panda and polar bear run sample data through pipeline tasks and compare the resulting table with an expected output." loading="lazy" />
   <figcaption class="blog-figure__caption">Edit, run and compare locally; use the feedback to investigate changes before the larger cloud run.</figcaption>
 </figure>
