@@ -185,6 +185,14 @@ The same discipline applies at an organisational boundary. A box labelled “oth
 
 Making these loops and interfaces clear has been one of the most valuable changes in my own work. It exposes assumptions that are easy to miss when each team sees only its own repository. It also gives the teams a common starting point for discussing change.
 
+### What changed in my own work
+
+I built a control page for a production data platform where the full path crosses several teams and repositories. I cannot share that pipeline's topology or operational figures here, but I can share what changed in how I could reason about it.
+
+Once I could follow the hand-offs, distinguish the feedback into a later run and see time spent between stages, the conversation could move beyond “which job is slow?” We could ask where responsibility sits, which dependency constrains the customer-facing result, and whether an interface or scheduling change might help more than speeding up one task. **For the first time, I could examine the overall pipeline as a connected optimisation problem.** That is my assessment of what the view made possible, not a claim that an end-to-end speedup has already been delivered.
+
+Engineers, analysts and product colleagues have also reached out to tell me they found the page helpful. That is encouraging, informal feedback—not a measured adoption study or a formal assessment of company-wide impact. I share it because those different perspectives are precisely why having a shared picture matters to me.
+
 ## Optimise The Whole Path, Not Just The Jobs
 
 A single job can get faster while the customer waits just as long. The delay may sit in a queue, a trigger, an upstream refresh or a downstream publication step. Without the hand-offs on one timeline, it is easy to spend a week optimising a component that was never on the limiting path.
