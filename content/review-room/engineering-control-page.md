@@ -16,8 +16,8 @@ og_image: assets/images/posts/2026/engineering-control-page/control-page-preview
 og_image_alt: "Illustrative engineering control page showing a fictional commerce platform's streaming and batch paths, ownership, alerts and schedules."
 tldr_why_read: "If understanding a production pipeline still starts with finding the person who remembers it, your company has a scaling problem you can actually do something about."
 tldr_persona: "Engineers and technical leads working across ETL repositories, streaming services and several teams, especially in growing companies where ownership has spread faster than shared understanding."
-tldr_learn: "How a shared system map exposes cross-team interfaces, feedback loops and end-to-end time—and how a read-only agent can investigate questions across the mapped estate."
-tldr_takeaways: ["Map interfaces and feedback loops, not just the forward path", "Measure waiting and hand-offs as well as individual jobs", "Let an evidence-backed agent follow questions across teams and repositories", "Keep the shared picture current through reviewed changes"]
+tldr_learn: "How a shared system map exposes interfaces and end-to-end time, how Graphify helps a read-only agent find code across repositories, and how an agent helps keep the map current."
+tldr_takeaways: ["Map interfaces and feedback loops, not just the forward path", "Measure waiting and hand-offs as well as individual jobs", "Use Graphify indexes and source evidence to investigate across repositories", "Use scheduled agent-assisted maintenance to propose reviewed updates"]
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/engineering-control-article.css' | relative_url }}" />
@@ -240,19 +240,36 @@ Our guide exposes six bounded tools for finding systems, ownership, lineage, cod
 
 **The registry routes the investigation; the code justifies the explanation.** Keep that separate from live incident diagnosis: this guide's tools establish architecture and implementation, while the monitoring adapters establish current status. A code answer cannot explain a specific customer's result without the relevant authorised run and decision evidence.
 
+### Where <span class="blog-highlight blog-highlight--graph">Graphify</span> fits
+
+When someone asks where a calculation lives, asking an agent to clone and read tens of repositories is a poor starting point. It burns time and context on files that may have nothing to do with the question. I wanted the agent to find promising code first, then read only what it needs to explain the answer.
+
+<figure class="blog-figure blog-figure--compact">
+  <a href="https://github.com/Graphify-Labs/graphify"><img src="{{ '/assets/images/posts/2026/engineering-control-page/graphify-logo.png' | relative_url }}" alt="Graphify logo; opens the Graphify project on GitHub." loading="lazy" /></a>
+  <figcaption class="blog-figure__caption"><a href="https://github.com/Graphify-Labs/graphify">Graphify</a> turns source code into a graph that tools and coding agents can query.</figcaption>
+</figure>
+
+[Graphify](https://github.com/Graphify-Labs/graphify) is an open-source tool for building a queryable graph from a codebase. For this use, it parses code into syntax trees and extracts functions, classes, methods and relationships such as calls, with their source locations. That gives the guide a useful question to ask: **where is this symbol, what calls it, and what does it call?** Graphify has other extraction modes; here I use its code-only mode, without an LLM in the indexing step.
+
+The control page builds a compact index for each mapped repository ahead of time and records the commit it came from. A lookup can search the prepared indexes across tens of repositories instead of cloning them all for every question. The guide can then narrow the investigation to a repository, inspect likely callers and read the relevant source lines with a commit-pinned link. A repository-specific lookup can build a fresh index when the recorded commit is out of date, so that first lookup costs more; subsequent lookups can reuse the cached result. This is a design for quicker investigation, not a guarantee that every answer arrives instantly.
+
+The trade-off matters. The nightly cross-repository index is only as current as its recorded commits. A code graph describes relationships it can extract from source; it will not automatically connect a topic written in one repository to a consumer in another, or prove which path ran for a particular customer. That is why I keep the **system and resource registry** as the source for declared cross-team hand-offs, use Graphify to navigate inside the relevant code, and read the source before drawing a conclusion. When the index cannot answer, text search or an explicit “I do not know” is better than an invented connection.
+
 This gives engineers a route into unfamiliar code without interrupting the few people who remember it. It also helps leads discover existing behaviour before reimplementing it, and lets people ask questions that cut across organisational boundaries rather than needing to know the right repository first. Evaluate known questions, expected sources and unknown-answer cases; a fluent explanation with no supporting source is a failed answer. The answer must also say when a team, repository or relationship lies outside its coverage. Keep the guide separate from the maintenance agent that proposes edits.
 
 ## Let An Agent Help Keep The Map Honest
 
 A beautiful map that drifts is a short-lived achievement. Maintenance is what makes this an engineering capability.
 
-Combine deterministic generation with agent-assisted maintenance:
+The routine I am building runs on a schedule and combines deterministic generation with a separate **maintenance agent**:
 
-1. Compare source revisions with those used for the last generated registry. If nothing relevant changed, stop before calling a model.
-2. Run the generators. Let code collect the facts it can establish reliably.
-3. Ask the agent to investigate the remaining drift: changed documentation, renamed systems, moved runbooks or relationships that need interpretation.
+1. Compare the mapped repositories' latest revisions with those used for the last generated registry. If nothing relevant changed, stop before calling a model.
+2. Refresh the generated facts and the code indexes for repositories whose commits moved. Let deterministic code collect what it can establish reliably.
+3. Ask the maintenance agent to investigate the remaining drift: changed documentation, renamed systems, moved runbooks or relationships that need interpretation.
 4. Validate references, generated output and behaviour. Include a summary of the source commits behind each proposed change.
-5. Open or update a pull request. Let a person review the interpretation before it becomes the shared view.
+5. Open or update a pull request. Let a person review the interpretation before it becomes the shared view; surface a failing check rather than silently treating it as a successful refresh.
+
+This maintenance workflow has been built and tried in a development environment. Production operation, permissions and monitoring still need to be established for the environment in which it will run. The read-only question-answering guide and the maintenance agent have different jobs and different permissions.
 
 This is where I get excited about the idea. You can build a system that notices when its own description needs attention, gathers the evidence and prepares the repair.
 
