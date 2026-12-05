@@ -39,6 +39,18 @@ If you write pipeline code, you can use this boundary to test a real change befo
   <figcaption class="blog-figure__caption">A change can take seconds. Finding out whether the pipeline still works can take much longer.</figcaption>
 </figure>
 
+## What changed in practice
+
+Recently, a colleague and I worked on a production data pipeline whose end-to-end build and publication had taken more than two hours. Over a month of work, we brought it down to tens of minutes. After further work that included moving to <span class="blog-highlight blog-highlight--python">Polars</span> and DynamicIO 12, some recent runs finished in roughly a quarter of an hour. These are observations from particular runs, not a promise that every run or every pipeline will see the same improvement.
+
+It would be a good story to say “we switched dataframe libraries and everything got faster”. It would also be misleading. The work included changing how we merge large tables and avoiding the reconstruction of records whose inputs had not changed. The Polars transition was another part of that work. We also compared messages produced by a full rebuild with those from the path that skips unchanged work, because a faster publication is only useful if consumers receive the right result.
+
+The memory picture was encouraging but uneven. In a comparison of Polars in development with pandas in production, median memory use fell for some expensive stages, while another publishing stage used more. Those environments and workloads are not a controlled like-for-like benchmark; the numbers helped us identify where to look, not prove that Polars will reduce memory for every workload.
+
+Where did <span class="blog-highlight blog-highlight--dynamicio">DynamicIO</span> fit? Its I/O boundary and local end-to-end tests gave us a quicker way to run the real pipeline tasks against characteristic data, compare outputs and iterate during the migration. Version 12 made Polars available behind that boundary. Those tests gave us evidence against regressions in the cases they covered; they did not replace the full-versus-incremental message checks or monitoring downstream consumers after deployment.
+
+> Faster code matters. A feedback loop that lets you change it with confidence is what makes the improvement repeatable.
+
 ## Unit tests are necessary. The <span class="blog-highlight blog-highlight--graph">pipeline</span> still needs a test.
 
 A unit test can tell you whether a function behaves correctly for the inputs you give it. That is valuable, and I would want plenty of them around complex transformations. But passing unit tests alone does not establish that the tasks work together, that the intended sequence is exercised, or that the final dataset is right.
@@ -208,4 +220,4 @@ The [quickstart](https://dynamicio.readthedocs.io/en/latest/getting-started/quic
 
 The point is to make each change easier to evaluate. Give the engineer and the agent a safe, useful loop; keep the data contract visible; and measure the improvement that matters. Then a faster edit has a chance to become a faster, more dependable pipeline.
 
-<!-- DISCUSSION: Add a first-hand example of the migration and any reviewed benchmark or local-versus-cloud timing. Confirm which AWS and service optimisations can be described publicly. -->
+<!-- DISCUSSION: Review the anonymised case study and its level of detail before publication. Confirm any figures or operational details intended for public release. -->
