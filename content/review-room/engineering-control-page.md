@@ -23,55 +23,63 @@ tldr_takeaways: ["Map interfaces and feedback loops, not just the forward path",
 <link rel="stylesheet" href="{{ '/assets/css/engineering-control-article.css' | relative_url }}" />
 <script src="{{ '/assets/js/engineering-control-article.js' | relative_url }}" defer></script>
 
-<div class="ec-draft-note"><strong>Review copy.</strong> The interactive example and illustrations are ready for feedback; this is still a working draft.</div>
+<div class="ec-draft-note"><strong>Review copy.</strong> This is a working draft; the interactive example and illustrations are ready for feedback.</div>
 
-A customer asks why a number changed. You know it came through your data platform—but which pipeline produced it, which data did it use, and who owns the next hand-off?
+A customer asks why a number changed. You start with a repository, then a dashboard, an Airflow DAG and a Slack thread. Eventually, you find someone who remembers how the data reaches the customer.
 
-You start with a repository. Then another. Then a dashboard, an Airflow DAG, a Slack thread, and eventually someone who remembers why a particular transformation exists. By the time you have reconstructed the path, the original question has become an investigation of the system itself.
+That is a **knowledge silo**: the system works, but understanding it depends on who is available. As engineers, we are expected to change code and design the architecture around it. That is hard when the complete picture lives in several people's heads.
 
-What if the first place you looked already showed the path to the customer, its owners, its current health and the evidence behind its hand-offs? That is what I want from a **control page**. In this post I will show you a fictional, interactive example, then explain the model, the trade-offs and the agents that help people ask questions and keep the map current.
+I have been building a **control page** to bring that picture together: a shared map of systems, data hand-offs, ownership, health and schedules. A read-only agent can help answer questions across the mapped repositories; a separate maintenance agent can propose updates when the system changes.
 
-Everyone knows something. A few people know a lot. The complete system exists somewhere between their heads.
-
-I have encountered this across companies over many years as an engineer. As systems grow, understanding them becomes a separate job. We ask developers to change code and, increasingly, to understand the architecture that surrounds it. Yet each investigation starts by piecing together knowledge the organisation already has, but cannot readily see.
-
-Distributed systems make this particularly hard. A transformation lives in one repo, its orchestration in another, and the service consuming its output belongs to a different team. Individually, those boundaries can make sense. Collectively, they scatter the explanation of how the business works. A monorepo can hide the same fragmentation behind directories instead of repository URLs.
-
-The cost surfaces everywhere: onboarding that depends on repeated tours, incidents spent finding the affected path, design reviews based on conflicting diagrams, and another implementation of a capability that already exists somewhere else. The system keeps evolving while everyone tries to catch up with it.
-
-This is a hard problem to solve because neither the code, the documentation nor any one team's mental map contains the whole operational picture.
-
-<blockquote class="blog-pullquote"><p>A company should not need a particular engineer to be online to understand how its data gets to a customer.</p></blockquote>
+> A company should not need a particular engineer to be online to understand how its data gets to a customer.
 
 <figure class="blog-figure ec-illustration">
   <img src="{{ '/assets/images/posts/2026/engineering-control-page/tracing-broken-system-map.png' | relative_url }}" alt="A ninja engineer and colleagues piece together fragments of a dataflow map, with the connection to the customer screen missing." loading="lazy" />
   <figcaption class="blog-figure__caption">All the pieces are available. Someone still has to reconstruct the system.</figcaption>
 </figure>
 
-## Different Roles Keep Rebuilding The Same Picture
+## One map, different questions
 
-Engineers need to follow data across system boundaries without opening every implementation first. Operations and on-call teams need that same path with a different question: **what is down, what needs attention, and what might be affected next?**
+An on-call engineer wants to know what failed and what might be affected. An architect wants to find the bottleneck. A lead wants to know whether a proposed component already exists. They need different answers, but they start with the same path from source data to a customer-visible result.
 
-Architects need to see where latency accumulates, where dependencies make change difficult, and which boundaries need to evolve before the next stage of growth. Lead engineers need to discover what is already available before commissioning another pipeline, integration or service that duplicates it.
+I built a control page for a production data platform that spans teams and repositories. Making the hand-offs, feedback loops and waiting time visible let me examine the **whole pipeline as a connected optimisation problem**, rather than asking only which job is slow. That is my assessment of what the view enabled, not a claim that it has already delivered an end-to-end speedup. Engineers, analysts and product colleagues have told me informally that they found the page helpful; that is encouraging feedback, not a measured adoption study.
 
-These are different decisions resting on the same missing context. Each team reconstructing its own version is expensive, and those versions drift apart. The company pays through interruptions, duplicated work and changes made without seeing their consequences for the product.
+The illustration below is a fictional commerce system. Open the interactive example to select a failed component, inspect its owner and follow the possible impact towards serving. The statuses are simulated: an arrow shows a dependency, not a confirmed customer outage.
 
-If you build or own data systems, this post is about a practical way to make that work easier: a shared map you can use to investigate a problem, understand a boundary and decide where to improve the whole path.
-
-That is the problem I have been building a **control page** to address. It brings the system flow, ownership, alerts, schedules and source evidence together, with detail available when you select a component. More recently, making the feedback loops and the interfaces between teams visible has changed the conversation: I can finally look at the production pipeline as a connected system and ask where an improvement would matter end to end. I use “control” in the sense of a control room: the first version can be entirely read-only, with recovery actions staying in their existing tools.
-
-The commerce example below is entirely fictional; its topology, rules and operational values illustrate the pattern. You can try it before we look at how to build the underlying model.
-
-## Try The Shape Of It
-
-The demo opens with a **streaming failure**: Order normaliser has a critical badge and downstream components show possible impact. The batch branch is still running.
-
-Start with the question an on-call engineer would ask: **is the customer-facing result unavailable, or merely at risk of becoming stale?** Select the failing component to inspect its owner and operational context, then follow the path to serving. The map helps you locate what to investigate; the connections alone do not establish customer impact. Switch to **Healthy system** to see both paths animate. The motion illustrates the topology, rather than measured traffic.
+<details markdown="1">
+<summary><strong>Try the interactive control page</strong> — expand the fictional example</summary>
 
 <div class="ec-demo-wrap">
   <iframe class="ec-demo-frame" src="{{ '/assets/demos/engineering-control-page/index.html' | relative_url }}" title="Interactive fictional data platform control page with Lambda and Kappa architectures, alerts, schedules and lineage" loading="lazy"></iframe>
 </div>
 <p class="ec-demo-caption"><a href="{{ '/assets/demos/engineering-control-page/index.html' | relative_url }}" target="_blank" rel="noopener">Open the animated example in a full tab</a>. Try the DAG timetable modes, hover cards and “From API to screen” inspector. All statuses are simulated; this page makes no production API calls. The question panel shows curated examples, not an AI service. Animation can be paused and respects reduced-motion preferences.</p>
+
+</details>
+
+## What belongs on the map?
+
+Start with systems and the **resources between them**: who produces a topic, table or API; who consumes it; and which team owns each hand-off. Include schedules, triggers and a link to the source. A repository, a running component and a dataset are different things; drawing them as one box hides decisions you will need later.
+
+Then add the information that changes how people act:
+
+- **Health:** place an alert on the component it refers to. Show unmonitored or stale data as unknown, rather than green.
+- **Time:** follow a snapshot through each stage and separate execution from waiting. A fast job behind a queue can still deliver stale data.
+- **Feedback:** show when an output feeds a *later* run. A live service can look healthy while its batch-refreshed inputs are stale.
+- **Interfaces:** name what crosses a team boundary and let readers follow the same hand-off in both directions.
+
+A map can make a better optimisation question possible: should we accelerate a task, remove a wait or change a hand-off? If a team proposes moving a calculation from batch to streaming, it should also reveal the reference data, state, late corrections and downstream contracts involved. It cannot answer those questions without evidence, and a projection is still an estimate. Keep actual observations separate from proposed designs.
+
+<figure class="blog-figure ec-illustration">
+  <img src="{{ '/assets/images/posts/2026/engineering-control-page/shared-route.png' | relative_url }}" alt="Three ninja engineers use the same dataflow map to investigate an alert, a bottleneck and a possible reusable component." loading="lazy" />
+  <figcaption class="blog-figure__caption">Incident response, architecture and reuse start from the same shared context.</figcaption>
+</figure>
+
+### What about the tools we already have?
+
+[Backstage](https://backstage.io/docs/features/software-catalog/creating-the-catalog-graph/) can supply ownership and relationships; [OpenMetadata](https://docs.open-metadata.org/v1.12.x/how-to-guides/guide-for-data-users/data-asset-tabs) can provide detailed lineage. Monitoring and orchestration APIs add health and schedules. They are valuable foundations. The work is joining them into the particular end-to-end view people need—and making the gaps visible.
+
+<details markdown="1">
+<summary><strong>How to build the view</strong> — example registry, monitoring and Airflow API details</summary>
 
 ## Why The Tools Still Leave A Gap
 
@@ -165,151 +173,47 @@ A fresh Airflow run reporting `failed` can put a failure signal on its owning co
 
 Poll adapters independently, cache results and bound query cost. A monitoring outage should not hide schedules; an Airflow outage should not erase alerts. [Flink's monitoring API](https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/rest_api/) can add job and checkpoint context through the same approach. The page reads these tools; it does not need permission to trigger, clear or pause jobs.
 
-## Make Time Visible, Especially In Hybrid Systems
+</details>
 
-Follow a batch cycle across repositories: input snapshot, stage states, hand-off times and publication boundary. Separate compute from waiting. A fast transform behind a delayed trigger still delivers stale data, and a successful run does not prove that serving adopted its output.
+## Let people ask the system
 
-For streaming, separate job health, processing lag and business freshness. A process can be running while consuming old events. A low-lag processor can publish into a serving layer that has not made its output visible.
+A reader should be able to ask: **“Where is this rule implemented, who owns it and how does the result reach the customer?”** An answer may span several teams, repositories and languages. The read-only guide I am building follows the registry to relevant systems, finds likely code, reads the source and returns references to the repository, commit and lines. It is being trialled in development and can only answer for what its tools can access.
 
-In **Lambda architecture**, expose the batch and speed paths and how serving reconciles them. In **Kappa**, expose the stream-processing path and its replay and output-switching strategy. These labels become useful when the map shows how corrections reach customers. Kappa still needs retention and replay engineering; Lambda here means the architectural pattern, rather than the serverless product.
-
-Neither label proves correctness. Draw the actual system, including side inputs, feedback and publication barriers. An animated edge should say “this is a configured streaming path” unless you have measured traffic to justify a stronger claim.
-
-## Follow The Interfaces And Feedback Loops
-
-The first version of a system map is often drawn left to right: source, processing, serving, customer. That is a useful start, but it can leave out the relationships that determine what happens on the *next* run.
-
-A downstream result might feed a later calculation; a model serving live requests might depend on a batch-refreshed input. If that input is late, the live service can look healthy while making decisions with stale data. A later-run feedback edge is different from a dependency inside the current execution. Label what it carries and where it returns, so a reader can tell the two apart instead of mistaking a cycle for an ordinary forward dependency.
-
-The same discipline applies at an organisational boundary. A box labelled “other team” is not an interface. Name each shared topic, dataset or API, show its producer and consumers, and let the reader follow the **same hand-off** into the neighbouring team's view and back. When the two views are generated, check that they agree on what crosses the boundary. A missing owner or unverified relationship deserves a visible gap, not a reassuring arrow.
-
-Making these loops and interfaces clear has been one of the most valuable changes in my own work. It exposes assumptions that are easy to miss when each team sees only its own repository. It also gives the teams a common starting point for discussing change.
-
-### What changed in my own work
-
-I built a control page for a production data platform where the full path crosses several teams and repositories. I cannot share that pipeline's topology or operational figures here, but I can share what changed in how I could reason about it.
-
-Once I could follow the hand-offs, distinguish the feedback into a later run and see time spent between stages, the conversation could move beyond “which job is slow?” We could ask where responsibility sits, which dependency constrains the customer-facing result, and whether an interface or scheduling change might help more than speeding up one task. **For the first time, I could examine the overall pipeline as a connected optimisation problem.** That is my assessment of what the view made possible, not a claim that an end-to-end speedup has already been delivered.
-
-Engineers, analysts and product colleagues have also reached out to tell me they found the page helpful. That is encouraging, informal feedback—not a measured adoption study or a formal assessment of company-wide impact. I share it because those different perspectives are precisely why having a shared picture matters to me.
-
-## Optimise The Whole Path, Not Just The Jobs
-
-A single job can get faster while the customer waits just as long. The delay may sit in a queue, a trigger, an upstream refresh or a downstream publication step. Without the hand-offs on one timeline, it is easy to spend a week optimising a component that was never on the limiting path.
-
-Follow the same snapshot through each stage: show when it started, when it handed its output on, when the next stage began, and when the result became available. Record **waiting time separately from execution time**. A stage's own run can continue after it has handed data on, so be explicit about which duration you are comparing. Looking across recent cycles can reveal recurring waits and variation that an individual DAG dashboard will not show.
-
-This is the point where an end-to-end optimisation discussion becomes practical. Ask which change would reduce time to a customer-visible result: faster compute, fewer sequential hand-offs, a different schedule, or a safer way to publish incremental updates? Then measure the whole path again. A projection based on past durations is an estimate, not a promise; missing run identifiers or delayed logs can also make a timeline approximate. The map gives us a way to find and test the opportunities. It does not establish a performance improvement by itself.
-
-> You cannot optimise the journey to the customer by timing each stop in isolation.
-
-## This Changes System Design Discussions
-
-Once relationships are explicit, design reviews can start from the system that exists.
-
-Suppose we change the fictional order contract. The page identifies its declared consumers, owners and downstream products, including the awkward integrations that a fresh proposal diagram might omit.
-
-Suppose a team proposes moving a calculation from batch to streaming. The map exposes the questions that matter: where reference data comes from, who owns state, how late corrections enter, which outputs need replay, and what the serving layer expects.
-
-Keep proposed topology separate from observed topology. Showing the two side by side is valuable; accidentally drawing next quarter's design as today's production system destroys trust.
-
-For a growing company, this reduces the coordination required for each change. A lead can find an existing transformation before funding a duplicate. An architect can distinguish a compute bottleneck from a publication delay. An on-call engineer can start with the affected product path instead of broadcasting “who knows this system?” People still need expertise; the map makes it easier to apply.
-
-<figure class="blog-figure ec-illustration">
-  <img src="{{ '/assets/images/posts/2026/engineering-control-page/shared-route.png' | relative_url }}" alt="Three ninja engineers use the same dataflow map to investigate an alert, a bottleneck and a possible reusable component." loading="lazy" />
-  <figcaption class="blog-figure__caption">Incident response, architecture and reuse start from the same shared context.</figcaption>
-</figure>
-
-## Lineage Becomes A Question You Can Follow
-
-Start with system and dataset lineage: who writes a dataset, who reads it, and which products sit downstream. Then “which repo is that?” can become “where did this result come from?”
-
-Then attach observed runs: which input partitions or versions fed this execution, which output version it produced, and which publication made it visible. [OpenLineage's object model](https://github.com/OpenLineage/OpenLineage/blob/main/website/docs/spec/object-model.md) provides a useful foundation through jobs, runs, datasets and extensible metadata.
-
-For column lineage, decision provenance or record-level explanations, add the corresponding instrumentation. An architecture graph cannot reconstruct a missing input snapshot or invent which rule fired for a particular record. A runtime trace may establish that a service was called without describing the dataset transformation at all.
-
-**The control page is where those forms of evidence can meet.** It can give a lineage system operational context and give an alert a path back to the data it may affect.
-
-## From The Map To The Business Logic
-
-The implementation I am building includes a **read-only agent** for questions about systems, ownership and code across the mapped business and engineering estate. The guide is built and being trialled in a development environment; its coverage is limited to the systems and repositories made available to its tools. It is not a claim that every part of the business is already mapped or that it is a production incident responder.
-
-The questions people ask rarely stop at a team boundary: “Where is this business rule calculated, how does its result reach the customer, and who owns each hand-off?” One answer may need to follow several repositories, teams and languages. A system catalogue can locate a component; it cannot establish which function implements a business rule. The important development is the path from the question to evidence.
-
-For a fictional question such as “where do we exclude cancelled orders from customer totals?”, the investigation can be small and explicit:
-
-1. **Find the system** and trace the relevant input or output in the registry.
-2. **Locate the symbol** through a code graph; use text search for a field or configuration key.
-3. **Read the implementation** at the lines returned, following callers where needed.
-4. **Answer with citations** to repository, commit, path and lines, plus the owner if requested.
+For example, “where are cancelled orders excluded from customer totals?” leads the guide from the mapped dataflow to a code symbol, its callers and the relevant source lines. A fluent answer without evidence is not enough; if the information is missing, the guide should say so.
 
 <figure class="blog-figure blog-figure--wide">
   <img src="{{ '/assets/images/posts/2026/engineering-control-page/question-to-code.svg' | relative_url }}" alt="A fictional cancelled-order question follows the system registry to a symbol and its callers, reads source lines at a commit, and returns an explanation with citations." width="1200" height="430" loading="lazy" />
   <figcaption class="blog-figure__caption">The guide narrows the search before reading code. A source reference makes the explanation checkable; fluency alone does not.</figcaption>
 </figure>
 
-Our guide exposes six bounded tools for finding systems, ownership, lineage, code symbols, text and source lines. An MCP server provides that tool interface and holds the repository credentials; the guide has no general shell or production write tools. A selected component gives the conversation a useful starting point. The page can show the tool steps alongside the cited answer.
+### Where <span class="blog-highlight blog-highlight--graph">Graphify</span> helps
 
-**The registry routes the investigation; the code justifies the explanation.** Keep that separate from live incident diagnosis: this guide's tools establish architecture and implementation, while the monitoring adapters establish current status. A code answer cannot explain a specific customer's result without the relevant authorised run and decision evidence.
-
-### Where <span class="blog-highlight blog-highlight--graph">Graphify</span> fits
-
-When someone asks where a calculation lives, asking an agent to clone and read tens of repositories is a poor starting point. It burns time and context on files that may have nothing to do with the question. I wanted the agent to find promising code first, then read only what it needs to explain the answer.
+[Graphify](https://github.com/Graphify-Labs/graphify) builds a queryable graph of code. I use its code-only mode to extract functions, classes, source locations and calls without an LLM in the indexing step. The control page keeps a compact, commit-labelled index for each mapped repository, so the guide can search across tens of repositories without cloning all of them for every question.
 
 <figure class="blog-figure blog-figure--compact">
   <a href="https://github.com/Graphify-Labs/graphify"><img src="{{ '/assets/images/posts/2026/engineering-control-page/graphify-logo.png' | relative_url }}" alt="Graphify logo; opens the Graphify project on GitHub." loading="lazy" /></a>
   <figcaption class="blog-figure__caption"><a href="https://github.com/Graphify-Labs/graphify">Graphify</a> turns source code into a graph that tools and coding agents can query.</figcaption>
 </figure>
 
-[Graphify](https://github.com/Graphify-Labs/graphify) is an open-source tool for building a queryable graph from a codebase. For this use, it parses code into syntax trees and extracts functions, classes, methods and relationships such as calls, with their source locations. That gives the guide a useful question to ask: **where is this symbol, what calls it, and what does it call?** Graphify has other extraction modes; here I use its code-only mode, without an LLM in the indexing step.
+The index points the guide towards code; it does not prove what happened at runtime. To explain a specific result, you also need evidence of the input versions, run and output that produced it. Cross-repository data hand-offs still come from the system registry, and a nightly index may be behind a newer commit. A repository-specific refresh, source read or text search helps when the index is stale or incomplete. The guide has bounded read-only tools; it does not need a shell or permission to change production.
 
-The control page builds a compact index for each mapped repository ahead of time and records the commit it came from. A lookup can search the prepared indexes across tens of repositories instead of cloning them all for every question. The guide can then narrow the investigation to a repository, inspect likely callers and read the relevant source lines with a commit-pinned link. A repository-specific lookup can build a fresh index when the recorded commit is out of date, so that first lookup costs more; subsequent lookups can reuse the cached result. This is a design for quicker investigation, not a guarantee that every answer arrives instantly.
+## Keep the picture current
 
-The trade-off matters. The nightly cross-repository index is only as current as its recorded commits. A code graph describes relationships it can extract from source; it will not automatically connect a topic written in one repository to a consumer in another, or prove which path ran for a particular customer. That is why I keep the **system and resource registry** as the source for declared cross-team hand-offs, use Graphify to navigate inside the relevant code, and read the source before drawing a conclusion. When the index cannot answer, text search or an explicit “I do not know” is better than an invented connection.
+A map that drifts becomes another reason to ask the person who remembers. I am trialling a separate **maintenance agent** to help:
 
-This gives engineers a route into unfamiliar code without interrupting the few people who remember it. It also helps leads discover existing behaviour before reimplementing it, and lets people ask questions that cut across organisational boundaries rather than needing to know the right repository first. Evaluate known questions, expected sources and unknown-answer cases; a fluent explanation with no supporting source is a failed answer. The answer must also say when a team, repository or relationship lies outside its coverage. Keep the guide separate from the maintenance agent that proposes edits.
+1. Check which repositories changed; stop before a model call if none did.
+2. Refresh generated facts and changed code indexes, then investigate the remaining documentation or relationship drift.
+3. Validate the result and open or update a pull request with source commits for a person to review.
 
-## Let An Agent Help Keep The Map Honest
-
-A beautiful map that drifts is a short-lived achievement. Maintenance is what makes this an engineering capability.
-
-The routine I am building runs on a schedule and combines deterministic generation with a separate **maintenance agent**:
-
-1. Compare the mapped repositories' latest revisions with those used for the last generated registry. If nothing relevant changed, stop before calling a model.
-2. Refresh the generated facts and the code indexes for repositories whose commits moved. Let deterministic code collect what it can establish reliably.
-3. Ask the maintenance agent to investigate the remaining drift: changed documentation, renamed systems, moved runbooks or relationships that need interpretation.
-4. Validate references, generated output and behaviour. Include a summary of the source commits behind each proposed change.
-5. Open or update a pull request. Let a person review the interpretation before it becomes the shared view; surface a failing check rather than silently treating it as a successful refresh.
-
-This maintenance workflow has been built and tried in a development environment. Production operation, permissions and monitoring still need to be established for the environment in which it will run. The read-only question-answering guide and the maintenance agent have different jobs and different permissions.
-
-This is where I get excited about the idea. You can build a system that notices when its own description needs attention, gathers the evidence and prepares the repair.
-
-Evaluate maintenance against seeded discrepancies in disposable fixtures. Check for correct repairs and unrelated edits, add cases from reviewer findings, and surface failed maintenance runs on the page.
-
-Bound its permissions to the task. It needs to read source and propose changes to the registry or documentation; that does not require permission to trigger production jobs, rewrite source pipelines or merge its own work. Treat repository text as untrusted input. Independent CI, narrow credentials and human review should enforce the boundaries.
-
-Budget for repository reads, model calls, API polling, review and integration upkeep. Change detection and caching help contain the cost.
+The routine has been built and tried in development. It needs narrow permissions, independent checks and an accountable reviewer; it should not merge its own changes or operate production jobs. Failed checks need to remain visible. The read-only guide and the maintenance agent have different jobs and permissions.
 
 <figure class="blog-figure ec-illustration">
   <img src="{{ '/assets/images/posts/2026/engineering-control-page/maintaining-the-map.png' | relative_url }}" alt="Ninja engineers review a proposed missing node against a source-code reference while colleagues consult the system map." loading="lazy" />
   <figcaption class="blog-figure__caption">The system changes. Keeping the shared picture current is part of the work.</figcaption>
 </figure>
 
-## When Is This Worth Building?
+## Start with one path
 
-If your system fits in one team's head and a dashboard answers the questions you actually receive, another map may be work you do not need. Start considering one when the same investigations repeatedly cross team or repository boundaries, when a hand-off has no obvious owner, or when local improvements do not reliably improve time to a customer-visible result.
+Pick one customer-visible result. Map its producers, consumers, feedback loops and owners; connect one monitoring source and its DAGs. Ask someone unfamiliar with the path to find an owner, trace a hand-off and identify where time is spent. If they need your narration, improve the model before adding boxes.
 
-The cost is real: someone must own the model, maintain mappings, handle stale or missing data, pay for integrations and review proposed changes. An agent reduces some of that work; it does not remove the need for an accountable owner. Start small enough that the people responsible can keep the first path trustworthy.
-
-## Start With One End-To-End Path
-
-Pick one customer-visible result. Map its producers, resources, transformations, feedback loops and serving boundary, with owners and source locations. Make the hand-offs between teams explicit, then follow a representative run and record the waits as well as the work. Connect one monitoring adapter and the relevant DAGs. You do not need every repository cloned before that path becomes useful.
-
-Ask a colleague unfamiliar with that path to use the page: find its owner, explain a hand-off, locate a transformation and distinguish an idle job from a failed one. Then ask where the path waits and which proposed change could shorten the time to the customer. If they need your narration, improve the model before adding boxes.
-
-Measure whether it helps: time to identify the owner and affected path, time to locate a business rule, and recurring questions that still require a senior engineer. Expand where those investigations expose a gap. Add observed lineage and maintenance automation as the shared model earns its place.
-
-Expertise will always be unevenly distributed. Reconstructing the architecture every time someone needs to act should not be the price of accessing it.
-
-**Make the map shared, attach evidence to it, and keep it current. Then use it to improve the journey your customers actually experience.**
+This has a cost: someone must own the model, maintain integrations and review changes. If one team already understands its system and its existing dashboards answer the questions, another map may not be worth it. But when every investigation begins by finding the keeper of the system, the cost of **not** sharing that picture is already being paid.
