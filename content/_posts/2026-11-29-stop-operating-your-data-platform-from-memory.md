@@ -16,8 +16,8 @@ og_image: assets/images/posts/2026/engineering-control-page/control-page-preview
 og_image_alt: "Illustrative engineering control page showing a fictional commerce platform's streaming and batch paths, ownership, alerts and schedules."
 tldr_why_read: "If understanding a production pipeline still starts with finding the person who remembers it, your company has a scaling problem you can actually do something about."
 tldr_persona: "Engineers and technical leads working across ETL repositories, streaming services and several teams, especially in growing companies where ownership has spread faster than shared understanding."
-tldr_learn: "How Airflow and monitoring APIs become health badges and schedule cards on a shared system map, and how a read-only guide can lead from that map to the code behind a business rule."
-tldr_takeaways: ["An alert becomes useful context when it lands on the product's dataflow", "Show what starts each DAG, not just its cron expression", "Route business-logic questions through the map to cited source code", "Keep the description current through generated evidence and reviewed agent changes"]
+tldr_learn: "How a shared system map exposes cross-team interfaces, feedback loops and end-to-end time—and how a read-only agent can investigate questions across the mapped estate."
+tldr_takeaways: ["Map interfaces and feedback loops, not just the forward path", "Measure waiting and hand-offs as well as individual jobs", "Let an evidence-backed agent follow questions across teams and repositories", "Keep the shared picture current through reviewed changes"]
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/engineering-control-article.css' | relative_url }}" />
@@ -66,7 +66,7 @@ Architects need to see where latency accumulates, where dependencies make change
 
 These are different decisions resting on the same missing context. Each team reconstructing its own version is expensive, and those versions drift apart. The company pays through interruptions, duplicated work and changes made without seeing their consequences for the product.
 
-That is the problem I have been building a **control page** to address. It brings the system flow, ownership, alerts, schedules and source evidence together, with detail available when you select a component. I use “control” in the sense of a control room: the first version can be entirely read-only, with recovery actions staying in their existing tools.
+That is the problem I have been building a **control page** to address. It brings the system flow, ownership, alerts, schedules and source evidence together, with detail available when you select a component. More recently, making the feedback loops and the interfaces between teams visible has changed the conversation: I can finally look at the production pipeline as a connected system and ask where an improvement would matter end to end. I use “control” in the sense of a control room: the first version can be entirely read-only, with recovery actions staying in their existing tools.
 
 The following commerce example is entirely fictional; its topology, rules and operational values illustrate the pattern.
 
@@ -169,6 +169,26 @@ In **Lambda architecture**, expose the batch and speed paths and how serving rec
 
 Neither label proves correctness. Draw the actual system, including side inputs, feedback and publication barriers. An animated edge should say “this is a configured streaming path” unless you have measured traffic to justify a stronger claim.
 
+## Follow The Interfaces And Feedback Loops
+
+The first version of a system map is often drawn left to right: source, processing, serving, customer. That is a useful start, but it can leave out the relationships that determine what happens on the *next* run.
+
+A downstream result might feed a later calculation; a model serving live requests might depend on a batch-refreshed input. If that input is late, the live service can look healthy while making decisions with stale data. A later-run feedback edge is different from a dependency inside the current execution. Label what it carries and where it returns, so a reader can tell the two apart instead of mistaking a cycle for an ordinary forward dependency.
+
+The same discipline applies at an organisational boundary. A box labelled “other team” is not an interface. Name each shared topic, dataset or API, show its producer and consumers, and let the reader follow the **same hand-off** into the neighbouring team's view and back. When the two views are generated, check that they agree on what crosses the boundary. A missing owner or unverified relationship deserves a visible gap, not a reassuring arrow.
+
+Making these loops and interfaces clear has been one of the most valuable changes in my own work. It exposes assumptions that are easy to miss when each team sees only its own repository. It also gives the teams a common starting point for discussing change.
+
+## Optimise The Whole Path, Not Just The Jobs
+
+A single job can get faster while the customer waits just as long. The delay may sit in a queue, a trigger, an upstream refresh or a downstream publication step. Without the hand-offs on one timeline, it is easy to spend a week optimising a component that was never on the limiting path.
+
+Follow the same snapshot through each stage: show when it started, when it handed its output on, when the next stage began, and when the result became available. Record **waiting time separately from execution time**. A stage's own run can continue after it has handed data on, so be explicit about which duration you are comparing. Looking across recent cycles can reveal recurring waits and variation that an individual DAG dashboard will not show.
+
+This is the point where an end-to-end optimisation discussion becomes practical. Ask which change would reduce time to a customer-visible result: faster compute, fewer sequential hand-offs, a different schedule, or a safer way to publish incremental updates? Then measure the whole path again. A projection based on past durations is an estimate, not a promise; missing run identifiers or delayed logs can also make a timeline approximate. The map gives us a way to find and test the opportunities. It does not establish a performance improvement by itself.
+
+> You cannot optimise the journey to the customer by timing each stop in isolation.
+
 ## This Changes System Design Discussions
 
 Once relationships are explicit, design reviews can start from the system that exists.
@@ -199,7 +219,9 @@ For column lineage, decision provenance or record-level explanations, add the co
 
 ## From The Map To The Business Logic
 
-The implementation I am building now includes a read-only guide for questions about systems, ownership and code. The important development is the path from a question to evidence. A system catalogue can locate a component; it cannot establish which function implements a business rule.
+The implementation I am building includes a **read-only agent** for questions about systems, ownership and code across the mapped business and engineering estate. The guide is built and being trialled in a development environment; its coverage is limited to the systems and repositories made available to its tools. It is not a claim that every part of the business is already mapped or that it is a production incident responder.
+
+The questions people ask rarely stop at a team boundary: “Where is this business rule calculated, how does its result reach the customer, and who owns each hand-off?” One answer may need to follow several repositories, teams and languages. A system catalogue can locate a component; it cannot establish which function implements a business rule. The important development is the path from the question to evidence.
 
 For a fictional question such as “where do we exclude cancelled orders from customer totals?”, the investigation can be small and explicit:
 
@@ -217,7 +239,7 @@ Our guide exposes six bounded tools for finding systems, ownership, lineage, cod
 
 **The registry routes the investigation; the code justifies the explanation.** Keep that separate from live incident diagnosis: this guide's tools establish architecture and implementation, while the monitoring adapters establish current status. A code answer cannot explain a specific customer's result without the relevant authorised run and decision evidence.
 
-This gives engineers a route into unfamiliar code without interrupting the few people who remember it. It also helps leads discover existing behaviour before reimplementing it. Evaluate known questions, expected sources and unknown-answer cases; a fluent explanation with no supporting source is a failed answer. Keep the guide separate from the maintenance agent that proposes edits.
+This gives engineers a route into unfamiliar code without interrupting the few people who remember it. It also helps leads discover existing behaviour before reimplementing it, and lets people ask questions that cut across organisational boundaries rather than needing to know the right repository first. Evaluate known questions, expected sources and unknown-answer cases; a fluent explanation with no supporting source is a failed answer. The answer must also say when a team, repository or relationship lies outside its coverage. Keep the guide separate from the maintenance agent that proposes edits.
 
 ## Let An Agent Help Keep The Map Honest
 
@@ -247,7 +269,7 @@ Budget for repository reads, model calls, API polling, review and integration up
 
 ## Start With One End-To-End Path
 
-Pick one customer-visible result. Map its producers, resources, transformations and serving boundary, with owners and source locations. Connect one monitoring adapter and the relevant DAGs. You do not need every repository cloned before that path becomes useful.
+Pick one customer-visible result. Map its producers, resources, transformations, feedback loops and serving boundary, with owners and source locations. Make the hand-offs between teams explicit, then follow a representative run and record the waits as well as the work. Connect one monitoring adapter and the relevant DAGs. You do not need every repository cloned before that path becomes useful.
 
 Ask a colleague unfamiliar with that path to use the page: find its owner, explain a hand-off, locate a transformation and distinguish an idle job from a failed one. If they need your narration, improve the model before adding boxes.
 
@@ -255,4 +277,4 @@ Measure whether it helps: time to identify the owner and affected path, time to 
 
 Expertise will always be unevenly distributed. Reconstructing the architecture every time someone needs to act should not be the price of accessing it.
 
-**Make the map shared, attach evidence to it, and keep it current. Give your engineers their attention back.**
+**Make the map shared, attach evidence to it, and keep it current. Then use it to improve the journey your customers actually experience.**
