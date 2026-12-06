@@ -74,6 +74,8 @@ ORDERS:
 
 `env_identifier` selects the environment: `LOCAL` reads a sample file, `DEV` reads Postgres, and `PROD` reads from S3. The application or test sets that identifier; DynamicIO does not discover it automatically. Settings supply the `[[ ... ]]` values, including credentials from your secret-management configuration. Outputs can have their own definitions too.
 
+For local testing, list `LOCAL` first in each resource definition. The `ExpectedOutputs()` test harness defaults each `IOConfig` to the first environment listed for that configuration, so the test runs against local resources even if the process was configured for another environment. You can select a different test environment explicitly; the previous settings are restored afterwards.
+
 The task asks for `ORDERS` through its I/O class rather than deciding how to connect in each environment. The resources must still represent the same logical data and respect its contract. See [resource definitions](https://dynamicio.readthedocs.io/en/latest/guides/resource-definitions/) for the full configuration.
 
 <figure class="blog-figure blog-figure--wide blog-figure--dynamicio">
