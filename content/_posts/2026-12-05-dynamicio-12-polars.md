@@ -45,7 +45,7 @@ The memory picture varied too: Polars in development used less median memory for
 
 ## One dataset, three environments
 
-A local test is difficult when pipeline tasks open cloud resources directly. DynamicIO moves the location, resource type and options into a **YAML resource definition**. For example:
+A local test is difficult when pipeline tasks open cloud resources directly. DynamicIO moves the location, resource type and options into a **YAML resource definition**. For example:<sup>*</sup>
 
 ```yaml
 ORDERS:
@@ -69,6 +69,8 @@ ORDERS:
       file_path: "orders/orders.parquet"
       file_type: "parquet"
 ```
+
+<sup>*</sup> *You would not normally choose Postgres in DEV and S3 in production for the same dataset—perhaps the other way around! This deliberately mixed example illustrates the flexibility DynamicIO offers.*
 
 `env_identifier` selects the environment: `LOCAL` reads a sample file, `DEV` reads Postgres, and `PROD` reads from S3. The application or test sets that identifier; DynamicIO does not discover it automatically. Settings supply the `[[ ... ]]` values, including credentials from your secret-management configuration. Outputs can have their own definitions too.
 
