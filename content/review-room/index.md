@@ -12,7 +12,6 @@ intro_summary: Share these URLs directly when you want feedback before the sched
 intro_card_title: Current Preview Set
 intro_points:
   - Engineering control page draft, ready for feedback
-  - DynamicIO 12 draft, ready for feedback
 ---
 
 <span class="image featured page-brand-mark"><img src="{{ 'assets/images/site/ml-affairs-logo-investigate.png' | relative_url }}" alt="ML-Affairs investigative logo with ninja engineer mascot" /></span>
@@ -22,6 +21,5 @@ This area is intentionally not linked from the main site. Anyone with a link can
 Use the links below directly:
 
 - [Stop Operating Your Data Platform From Memory]({{ '/review-room/engineering-control-page/' | relative_url }}) — draft with interactive demo and illustrations.
-- [DynamicIO 12: fast feedback for data pipelines in the age of coding agents]({{ '/review-room/dynamicio-12/' | relative_url }}) — draft for feedback.
 
 To add more previews later, copy a future post into this folder as a standalone page, give it a `permalink`, and keep `robots: noindex, nofollow, noarchive`.

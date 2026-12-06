@@ -1,0 +1,41 @@
+.orders-contract{margin:2rem auto;padding:1.35rem;border:1px solid var(--line);border-radius:1rem;background:var(--panel);box-shadow:var(--shadow-soft);text-align:left;color:var(--ink-strong)}
+.orders-contract h3{margin:0 0 .35rem;font-size:1.1em}
+.orders-contract .oc-intro,.orders-contract .oc-note{font-size:.79em;line-height:1.55;margin:.3rem 0 1rem;color:var(--ink-soft)}
+.orders-contract .oc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1rem;align-items:start}
+.orders-contract .oc-panel{min-width:0;border:1px solid var(--line);border-radius:.75rem;overflow:hidden;background:var(--panel-soft)}
+.orders-contract .oc-panel-title{padding:.65rem .8rem;font-size:.8em;font-weight:700;border-bottom:1px solid var(--line)}
+.orders-contract .oc-table-wrap{overflow-x:auto}
+.orders-contract table{width:100%;margin:0;border-collapse:collapse;font-size:.76em;line-height:1.4}
+.orders-contract th,.orders-contract td{padding:.55rem .7rem;text-align:left;border-bottom:1px solid var(--line)}
+.orders-contract th{font-weight:700;background:transparent}
+.orders-contract .oc-type{display:block;font-size:.8em;font-weight:400;color:var(--ink-soft)}
+.orders-contract .oc-schema{margin:0;padding:.85rem;overflow-x:auto;background:transparent;border:0;font-size:.70em;line-height:1.65}
+.orders-contract .oc-schema code{display:block;width:max-content;min-width:100%;padding:0;border:0;background:transparent;color:var(--ink-strong);font:inherit}
+.orders-contract .oc-schema-line{display:block;border-left:3px solid transparent;padding:0 .35rem}
+.orders-contract .oc-key{color:#27789a;font-weight:700}.orders-contract .oc-attr{color:#916415;font-weight:700}
+.orders-contract .oc-controls{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 .65rem}
+.orders-contract .oc-controls[hidden]{display:none}
+.orders-contract .oc-controls button{min-height:0;height:auto;margin:0;padding:.48rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--panel-soft);box-shadow:none;color:var(--ink-strong);font-family:inherit;font-size:.7em;font-weight:600;line-height:1.3;cursor:pointer;text-transform:none;letter-spacing:normal}
+.orders-contract .oc-controls button[aria-pressed=true]{background:#12697a;border-color:#12697a;color:white}
+.orders-contract .oc-controls button:focus-visible{outline:3px solid #d79d30;outline-offset:2px}
+.orders-contract .oc-result{margin:.5rem 0!important;padding:.65rem .8rem;border-left:4px solid #26856a;background:rgba(38,133,106,.1);font-size:.8em;line-height:1.5}
+.orders-contract .oc-result[data-state=error]{border-left-color:#bd4e3f;background:rgba(189,78,63,.12)}
+.orders-contract [data-invalid=true]{background:rgba(189,78,63,.17);box-shadow:inset 0 -2px #b24638;font-weight:700}
+.orders-contract .oc-schema-line[data-invalid=true]{border-left-color:#b24638;box-shadow:none}
+html[data-theme=dark] .orders-contract .oc-key{color:#78d4ed}html[data-theme=dark] .orders-contract .oc-attr{color:#ffd789}
+@media(max-width:736px){.orders-contract{padding:1rem}.orders-contract .oc-grid{grid-template-columns:1fr}.orders-contract .oc-schema{font-size:.72em}}
+.orders-output{margin:2rem auto;text-align:left;color:var(--ink-strong)}
+.orders-output .oo-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.6rem}
+.orders-output .oo-title{font-size:.9em;font-weight:700}
+.orders-output .oo-controls{display:flex;gap:.4rem;flex-wrap:wrap}
+.orders-output .oo-controls[hidden]{display:none}
+.orders-output .oo-controls button{min-height:0;height:auto;padding:.45rem .7rem;margin:0;background:var(--panel-soft);color:var(--ink-strong);border:1px solid var(--line);border-radius:999px;box-shadow:none;font-family:inherit;font-size:.7em;font-weight:600;line-height:1.3;letter-spacing:normal;text-transform:none;cursor:pointer}
+.orders-output .oo-controls button[aria-pressed=true]{background:#12697a;color:#fff;border-color:#12697a}
+.orders-output .oo-controls button:focus-visible{outline:3px solid #d79d30;outline-offset:2px}
+.orders-output .oo-terminal{background:#10212b;border:1px solid #35535d;border-radius:.8rem;overflow:hidden;color:#e4f2f2}
+.orders-output .oo-terminal-head{padding:.5rem .8rem;background:#1d3440;color:#c0d4db;font:600 .7em/1.4 sans-serif}
+.orders-output pre{margin:0;padding:1rem;overflow-x:auto;background:transparent;border:0;color:#e4f2f2;font: .7em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+.orders-output code{display:block;padding:0;border:0;background:transparent;color:inherit;font:inherit;white-space:pre}
+.orders-output .oo-good{color:#91e2b7}.orders-output .oo-bad{color:#ffb3a4}.orders-output .oo-muted{color:#c5d5dc}
+.orders-output [hidden]{display:none!important}
+.orders-output .oo-note{margin:.6rem 0!important;font-size:.77em;line-height:1.5;color:var(--ink-soft)}
