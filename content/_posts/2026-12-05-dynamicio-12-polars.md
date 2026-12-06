@@ -3,6 +3,8 @@ title: "DynamicIO 12: fast feedback for data pipelines in the age of coding agen
 title_html: "<span class='blog-title-accent blog-title-accent--dynamicio'>DynamicIO 12</span>: fast feedback for data pipelines in the age of coding agents"
 author: Christos Hadjinikolis
 layout: post
+linkedin_post_url: "https://lnkd.in/p/eVwhQ_mE"
+linkedin_embed_url: "https://www.linkedin.com/embed/feed/update/urn:li:activity:7535283124071682048?collapsed=1"
 og_image: "/assets/images/posts/2026/dynamicio-12-polars/dynamicio-banner.png"
 og_image_alt: "DynamicIO panda and polar bear working together over tabular data."
 description: "How DynamicIO helps engineers and coding agents test data pipelines locally against characteristic samples, with Pandera contracts and a new Polars engine."
