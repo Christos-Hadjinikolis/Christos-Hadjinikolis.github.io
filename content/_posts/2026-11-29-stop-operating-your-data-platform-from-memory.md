@@ -3,6 +3,8 @@ title: "Stop Operating Your Data Platform From Memory"
 title_html: "Stop Operating Your Data Platform <span class='blog-title-accent blog-title-accent--graph'>From Memory</span>"
 author: Christos Hadjinikolis
 layout: post
+linkedin_post_url: "https://lnkd.in/p/eAZzGcFr"
+linkedin_embed_url: "https://www.linkedin.com/embed/feed/update/urn:li:activity:7535288582815563776?collapsed=1"
 description: "Build a shared control page that connects your repositories, data flows, ownership, alerts and schedules, then let an agent help keep that map honest."
 seo_keywords: ["data platform", "ETL", "system design", "data lineage", "micro-repositories", "observability", "Airflow", "Flink", "Lambda architecture", "Kappa architecture", "AI agents"]
 nav_tags: ["Architecture", "Observability", "Agents"]
