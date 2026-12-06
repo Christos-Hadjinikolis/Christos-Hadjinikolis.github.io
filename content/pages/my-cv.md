@@ -68,7 +68,7 @@ permalink: /my-cv.html
         </li>
         <li>
           <strong>Make operational knowledge shared</strong>
-          Created a control page bringing system flows, ownership, monitoring, alerts and schedules into one operational view for Product, analysts and engineers.
+          Created a <a href="/2026/11/29/stop-operating-your-data-platform-from-memory.html">control page</a> bringing system flows, interfaces and operational signals together for Product, analysts and engineers; trialling agents for evidence-backed questions and reviewed maintenance.
         </li>
       </ul>
   </section>
@@ -79,14 +79,14 @@ permalink: /my-cv.html
       <ul class="page-list">
         <li><strong>People:</strong> six direct reports and leadership of a ten-person cross-functional team; retained the full team and supported each member’s promotion or progression (July 2026 snapshot).</li>
         <li><strong>Hiring and growth:</strong> hiring manager for six roles over time; shaped hiring, system-design interviews, onboarding and mentoring as Data Production grew from four to more than thirty people.</li>
-        <li><strong>Delivery:</strong> cut a three-hour pipeline development feedback loop to under five minutes through local end-to-end tests and reusable data-access patterns.</li>
+        <li><strong>Delivery:</strong> cut a three-hour pipeline development feedback loop to under five minutes through local end-to-end tests, reusable I/O boundaries and explicit data contracts, supporting engineers and coding agents.</li>
         <li><strong>Estate:</strong> lead the team responsible for real-time AIS and ML infrastructure processing approximately 90 million AIS signals/day; the figure describes incoming signals, not model-inference volume.</li>
         <li><strong>ML delivery:</strong> led 0-to-1 research-to-production delivery for destination and arrival-time sequence/transformer models in PyTorch.</li>
         <li><strong>Evaluation:</strong> established batch/online model-evaluation and replay loops, analysed failure modes with domain experts and Product, and converted findings into model, data, and interface improvements.</li>
         <li><strong>Prediction quality:</strong> led team delivery of production Kalman filtering, new destination models and more stable committed destination predictions, with fixes to ship-to-ship transfer and cargo-release prediction behaviour.</li>
         <li><strong>Human oversight:</strong> enabled human-in-the-loop AIS noise-cleaning interventions and strengthened validation, replay, monitoring and prediction guardrails.</li>
-        <li><strong>Batch efficiency:</strong> led sharding, Polars adoption and I/O optimisation that reduced end-to-end batch latency by approximately 25%, including a key processing stage cut from over two hours to about 22 minutes in the latest observed run. Established reusable patterns and end-to-end testing foundations for other engineers to extend.</li>
-        <li><strong>Shared operational context:</strong> created a control page that makes system relationships, ownership, monitoring, alerts and schedules accessible to Product, analysts and engineers, replacing knowledge held only in individual mental maps.</li>
+        <li><strong>Batch efficiency:</strong> led sharding, Polars adoption and I/O optimisation that reduced one end-to-end batch latency by approximately 25%. With a colleague, improved a separate build-and-publish pipeline from over two hours to roughly 15 minutes in recent runs through processing changes, Polars and output checks.</li>
+        <li><strong>Shared operational context:</strong> built a <a href="/2026/11/29/stop-operating-your-data-platform-from-memory.html">control page</a> joining cross-team flows, interfaces, feedback loops and operational signals. A source-cited guide and a separate maintenance agent are being trialled, with human review of proposed updates.</li>
         <li><strong>Cross-team delivery:</strong> advanced synthetic vessel-position generation through implementation and UAT with a partner team; aligned destination-prediction expectations through cross-functional workshops.</li>
         <li><strong>Platform direction:</strong> led the Kafka Streams-to-Flink migration, enabling compute scaling independent of Kafka partitioning and improving operational visibility and maintainability; established shared on-call, runbooks and rollback/fallback practices.</li>
       </ul>
@@ -98,7 +98,7 @@ permalink: /my-cv.html
         <li><strong>Promet:</strong> personal project exploring local AI assistant runtimes, voice, tool execution, approval boundaries, durable state and trace/replay workflows.</li>
         <li><strong><a href="https://pypi.org/project/skeleton-replay/">skeleton-replay</a>:</strong> public Python tooling that turns script/pytest runs into traces, architecture snapshots, workflow evidence, and replayable reports for review, debugging, onboarding, and LLM-assisted code understanding.</li>
         <li><strong><a href="https://plugins.jetbrains.com/plugin/32807-skeleton-replay">Skeleton Replay plugin</a>:</strong> PyCharm/IntelliJ workflow that brings runtime evidence and source navigation into the IDE.</li>
-        <li><strong><a href="https://pypi.org/project/dynamicio/">dynamicio</a>:</strong> Python library for explicit data-access boundaries and schema validation, used across 15+ repositories to support local testing and reusable ML/data workflows.</li>
+        <li><strong><a href="https://pypi.org/project/dynamicio/">dynamicio</a>:</strong> public pandas/Polars library for configurable I/O, Pandera data contracts and local end-to-end testing, used across 15+ repositories. <a href="/2026/12/05/dynamicio-12-polars.html">Read the DynamicIO 12 article</a>.</li>
       </ul>
     </div>
 

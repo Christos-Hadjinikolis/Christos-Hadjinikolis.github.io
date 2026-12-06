@@ -18,7 +18,7 @@ Improved a batch data-processing component through sharding, Polars adoption and
 
 The user created a control page centralising system flows, ownership, operational monitoring, alerts and schedules. Its contribution is to turn knowledge held in individual mental maps into a shared view for Product, analysts and engineers. Use this as evidence of individual initiative, technical communication and platform-level collaboration. No measured adoption, incident-response improvement or time-saving figure was supplied.
 
-The unpublished article “Stop Operating Your Data Platform From Memory” explains the general approach. Its fictional examples and possible future agent capabilities are not evidence of production delivery. Do not link to the unpublished article from the public CV.
+The published article “Stop Operating Your Data Platform From Memory” explains the approach. A source-cited cross-repository guide and separate maintenance agent are built and being trialled in development; do not present them as production deployments. Fictional article examples are not evidence of production results.
 
 ## Cross-functional alignment and engineering practice
 
@@ -29,3 +29,7 @@ The unpublished article “Stop Operating Your Data Platform From Memory” expl
 ## Current positioning
 
 Engineering Manager / ML Systems Lead remains the current role. Platform leadership is demonstrated through technical direction, production accountability, shared operational understanding and cross-team alignment. Director-level responsibility is a future career direction and must not be presented as an appointment already held.
+
+## December 2026: DynamicIO and pipeline iteration
+
+DynamicIO 12 adds Polars support, Pandera contracts and configurable I/O for characteristic local end-to-end tests. The user and a colleague report a separate production build-and-publish pipeline improving from more than two hours to roughly 15 minutes in recent runs, through multiple changes including large-table processing, skipping unchanged work and Polars. DynamicIO supported rapid local feedback and output comparison; do not attribute the full performance gain to it or to Polars alone. This is separate from the 25% batch-latency figure and the historical development-feedback measurement. The published DynamicIO 12 article presents the public account.
