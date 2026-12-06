@@ -3,12 +3,6 @@ title: "Stop Operating Your Data Platform From Memory"
 title_html: "Stop Operating Your Data Platform <span class='blog-title-accent blog-title-accent--graph'>From Memory</span>"
 author: Christos Hadjinikolis
 layout: post
-permalink: /writing/stop-operating-from-memory/
-published: false
-draft: true
-hide: true
-robots: noindex, nofollow, noarchive
-canonical: false
 description: "Build a shared control page that connects your repositories, data flows, ownership, alerts and schedules, then let an agent help keep that map honest."
 seo_keywords: ["data platform", "ETL", "system design", "data lineage", "micro-repositories", "observability", "Airflow", "Flink", "Lambda architecture", "Kappa architecture", "AI agents"]
 nav_tags: ["Architecture", "Observability", "Agents"]
@@ -22,8 +16,6 @@ tldr_takeaways: ["Map interfaces and feedback loops, not just the forward path",
 
 <link rel="stylesheet" href="{{ '/assets/css/engineering-control-article.css' | relative_url }}" />
 <script src="{{ '/assets/js/engineering-control-article.js' | relative_url }}" defer></script>
-
-<div class="ec-draft-note"><strong>Branch preview.</strong> This is a working draft; the interactive example and illustrations are ready for feedback.</div>
 
 A customer asks why a number changed. You find a dashboard, a DAG, a few repositories and, eventually, the person who remembers how it all fits together. What happens when they are away?
 
