@@ -45,7 +45,7 @@ The memory picture varied too: Polars in development used less median memory for
 
 ## One dataset, three environments
 
-Say you have a DAG that processes orders. One of its tasks needs to read the `ORDERS` dataset, but testing it locally is difficult if that task connects directly to a cloud resource. DynamicIO moves the location, resource type and options into a **YAML resource definition**:<sup>*</sup>
+Say you have a DAG that processes orders. One of its tasks needs to read the `ORDERS` dataset, but testing it locally is difficult if that task connects directly to a cloud resource. A DynamicIO **YAML resource definition** tells us where the dataset lives and how to access it in each environment:<sup>&#42;</sup>
 
 ```yaml
 ORDERS:
@@ -70,13 +70,13 @@ ORDERS:
       file_type: "parquet"
 ```
 
-<sup>*</sup> *You would not normally choose Postgres in DEV and S3 in production for the same dataset—perhaps the other way around! This deliberately mixed example illustrates the flexibility DynamicIO offers.*
+<sup>&#42;</sup> *You would not normally choose Postgres in DEV and S3 in production for the same dataset—perhaps the other way around! This deliberately mixed example illustrates the flexibility DynamicIO offers.*
 
 `env_identifier` selects the environment: `LOCAL` reads a sample file, `DEV` reads Postgres, and `PROD` reads from S3. The application or test sets that identifier; DynamicIO does not discover it automatically. Settings supply the `[[ ... ]]` values, including credentials from your secret-management configuration. Outputs can have their own definitions too.
 
 For local testing, list `LOCAL` first in each resource definition. The `ExpectedOutputs()` test harness defaults each `IOConfig` to the first environment listed for that configuration, so the test runs against local resources even if the process was configured for another environment. You can select a different test environment explicitly; the previous settings are restored afterwards.
 
-The order-processing task asks for `ORDERS` through its I/O class rather than deciding how to connect in each environment. The resources must still represent the same logical data and respect its contract. See [resource definitions](https://dynamicio.readthedocs.io/en/latest/guides/resource-definitions/) for the full configuration.
+The order-processing task reads the `ORDERS` dataset through its I/O class; the resource definition supplies the details of where to find it and how to connect. The resources must still represent the same logical data and respect its contract. See [resource definitions](https://dynamicio.readthedocs.io/en/latest/guides/resource-definitions/) for the full configuration.
 
 <figure class="blog-figure blog-figure--wide blog-figure--dynamicio">
   <img src="{{ 'assets/images/posts/2026/dynamicio-12-polars/io-boundary.png' | relative_url }}" alt="A ninja engineer uses a local dataset while a panda operates an I/O switch between the pipeline and cloud data resources." loading="lazy" />
