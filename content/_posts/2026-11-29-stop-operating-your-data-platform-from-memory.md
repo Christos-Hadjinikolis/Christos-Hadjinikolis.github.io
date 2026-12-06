@@ -46,15 +46,12 @@ I built a control page for a production data platform that spans teams and repos
 
 The illustration below is a fictional commerce system. Open the interactive example to select a failed component, inspect its owner and follow the possible impact towards serving. The statuses are simulated: an arrow shows a dependency, not a confirmed customer outage.
 
-<details markdown="1">
-<summary><strong>Try the interactive control page</strong> — expand the fictional example</summary>
+## Try the fictional control page
 
 <div class="ec-demo-wrap">
   <iframe class="ec-demo-frame" src="{{ '/assets/demos/engineering-control-page/index.html' | relative_url }}" title="Interactive fictional data platform control page with Lambda and Kappa architectures, alerts, schedules and lineage" loading="lazy"></iframe>
 </div>
 <p class="ec-demo-caption"><a href="{{ '/assets/demos/engineering-control-page/index.html' | relative_url }}" target="_blank" rel="noopener">Open the animated example in a full tab</a>. Try the DAG timetable modes, hover cards and “From API to screen” inspector. All statuses are simulated; this page makes no production API calls. The question panel shows curated examples, not an AI service. Animation can be paused and respects reduced-motion preferences.</p>
-
-</details>
 
 ## What belongs on the map?
 
