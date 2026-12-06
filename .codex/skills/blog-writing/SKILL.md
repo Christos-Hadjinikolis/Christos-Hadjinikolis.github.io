@@ -113,7 +113,7 @@ When useful, also read 1 to 3 relevant existing posts from `content/_posts/` to 
   - use italics for softer emphasis, contrast, or a reflective aside, or anything that is in quotes
   - do not stack bold, italics, and color on the same phrase unless there is a very strong reason
   - if a paragraph already has one visual emphasis cue, be skeptical about adding another
-  - keep all accents accessible and readable on light backgrounds
+  - explicitly pair foreground and background colors in article cards, diagrams and overlays; verify normal text contrast of at least 4.5:1 (3:1 for large text and essential graphics), including dark themes and common dark-mode overrides; use labels or shapes as well as color to convey meaning
 - Follow the repo's blog accent conventions when they exist:
   - Python: dark blue text with muted gold support, not neon yellow
   - Flink / PyFlink: dark pink / raspberry

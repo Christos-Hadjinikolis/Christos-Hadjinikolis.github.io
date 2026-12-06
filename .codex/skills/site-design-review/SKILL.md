@@ -30,7 +30,8 @@ Evaluate the site against:
 - typography quality and expressiveness
 - spacing rhythm and alignment
 - navigation clarity
-- color palette coherence
+- color palette coherence and sufficient contrast, including in light and dark themes
+- color-vision accessibility: do not rely on color alone to distinguish meaning
 - iconography consistency
 - imagery quality and art direction
 - distinction between homepage, blog, CV, and experience pages
@@ -61,6 +62,8 @@ When implementing:
 
 - define or refine shared visual tokens first
 - avoid one-off styling hacks unless fixing a clear bug
+- explicitly pair foreground and background colors for cards, diagrams, overlays and interactive states; check rendered contrast (at least 4.5:1 for normal text, 3:1 for large text and essential interface graphics) and avoid inherited text colors on translucent or theme-changing surfaces
+- inspect visual changes at desktop and mobile sizes and with supported themes or common dark-mode overrides; labels and shapes must remain legible without color
 - make navigation, typography, and section rhythm more deliberate
 - avoid generic “AI startup” aesthetics
 
