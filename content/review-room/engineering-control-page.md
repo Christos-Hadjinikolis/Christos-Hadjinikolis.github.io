@@ -16,8 +16,8 @@ og_image: assets/images/posts/2026/engineering-control-page/control-page-preview
 og_image_alt: "Illustrative engineering control page showing a fictional commerce platform's streaming and batch paths, ownership, alerts and schedules."
 tldr_why_read: "If understanding a production pipeline still starts with finding the person who remembers it, your company has a scaling problem you can actually do something about."
 tldr_persona: "Engineers and technical leads working across ETL repositories, streaming services and several teams, especially in growing companies where ownership has spread faster than shared understanding."
-tldr_learn: "How a shared system map exposes interfaces and end-to-end time, how Graphify helps a read-only agent find code across repositories, and how an agent helps keep the map current."
-tldr_takeaways: ["Map interfaces and feedback loops, not just the forward path", "Measure waiting and hand-offs as well as individual jobs", "Use Graphify indexes and source evidence to investigate across repositories", "Use scheduled agent-assisted maintenance to propose reviewed updates"]
+tldr_learn: "How a shared system map exposes interfaces and end-to-end time, connects questions to code across repositories, and stays current as systems change."
+tldr_takeaways: ["Map interfaces and feedback loops, not just the forward path", "Measure waiting and hand-offs as well as individual jobs", "Use Graphify indexes and source evidence to investigate across repositories", "Keep the shared picture current as systems change"]
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/engineering-control-article.css' | relative_url }}" />
@@ -29,7 +29,7 @@ A customer asks why a number changed. You start with a repository, then a dashbo
 
 That is a **knowledge silo**: the system works, but understanding it depends on who is available. As engineers, we are expected to change code and design the architecture around it. That is hard when the complete picture lives in several people's heads.
 
-I have been building a **control page** to bring that picture together: a shared map of systems, data hand-offs, ownership, health and schedules. A read-only agent can help answer questions across the mapped repositories; a separate maintenance agent can propose updates when the system changes.
+I have wrestled with this problem throughout my career, working across large estates of distributed systems. Out-of-the-box tools have helped with parts of it, but never quite given me the complete picture I needed. Recently, I found a way to bring those pieces together: a **control page** that maps the systems, their hand-offs, ownership and health. Let me show you how.
 
 > A company should not need a particular engineer to be online to understand how its data gets to a customer.
 
