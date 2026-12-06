@@ -45,7 +45,7 @@ The memory picture varied too: Polars in development used less median memory for
 
 ## One dataset, three environments
 
-A local test is difficult when pipeline tasks open cloud resources directly. DynamicIO moves the location, resource type and options into a **YAML resource definition**. For example:<sup>*</sup>
+Say you have a DAG that processes orders. One of its tasks needs to read the `ORDERS` dataset, but testing it locally is difficult if that task connects directly to a cloud resource. DynamicIO moves the location, resource type and options into a **YAML resource definition**:<sup>*</sup>
 
 ```yaml
 ORDERS:
@@ -76,7 +76,7 @@ ORDERS:
 
 For local testing, list `LOCAL` first in each resource definition. The `ExpectedOutputs()` test harness defaults each `IOConfig` to the first environment listed for that configuration, so the test runs against local resources even if the process was configured for another environment. You can select a different test environment explicitly; the previous settings are restored afterwards.
 
-The task asks for `ORDERS` through its I/O class rather than deciding how to connect in each environment. The resources must still represent the same logical data and respect its contract. See [resource definitions](https://dynamicio.readthedocs.io/en/latest/guides/resource-definitions/) for the full configuration.
+The order-processing task asks for `ORDERS` through its I/O class rather than deciding how to connect in each environment. The resources must still represent the same logical data and respect its contract. See [resource definitions](https://dynamicio.readthedocs.io/en/latest/guides/resource-definitions/) for the full configuration.
 
 <figure class="blog-figure blog-figure--wide blog-figure--dynamicio">
   <img src="{{ 'assets/images/posts/2026/dynamicio-12-polars/io-boundary.png' | relative_url }}" alt="A ninja engineer uses a local dataset while a panda operates an I/O switch between the pipeline and cloud data resources." loading="lazy" />
