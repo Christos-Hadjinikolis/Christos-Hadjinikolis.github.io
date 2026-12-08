@@ -14,13 +14,22 @@ Before writing or revising a post, read:
 
 When useful, also read 1 to 3 relevant existing posts from `content/_posts/` to match tone and structure.
 
+## Length, opening, and tone
+
+- Write short, direct posts designed to take **5–7 minutes at most**. Aim for about 1,000–1,400 prose words at roughly 200 words per minute; shorter is welcome when it makes the point. Account for code, diagrams and interactive material, which also take time to read or use.
+- Make the first **30–60 seconds** worthwhile: state the concrete problem, who it affects, why it matters, and the practical idea or result near the top. Open with the problem itself; no prologue, long setup, or delayed reveal.
+- Explain the solution in a casual, conversational and technically precise voice. Get to a tangible example, decision or next step quickly. Prefer short sections, clear sentences and specific details over repetition or broad background.
+- Keep the main reading path concise. Place genuinely useful implementation detail in a linked guide or optional deep dive when appropriate, but do not hide the main argument, essential caveats, or an interactive example the user wants visible. Do not use collapsed sections as a way to evade the length target.
+- Keep lived experience, concrete evidence and the trade-offs that matter. Cut repetition, not the context needed to understand or trust the point. Do not invent anecdotes or measurements to make a post feel concise.
+- Apply these instructions when the older authoring guides suggest a longer opening or more expansive structure; the guides still govern the author's voice and editorial standards.
+
 ## Workflow
 
 1. Check whether the topic passes the editorial bar in `_internal/authoring/BLOG_CONTENT_STRATEGY.md`.
 2. If the idea is weak, generic, or easy to fake with an LLM, say so directly and propose a sharper angle.
 3. Draft or revise the post in the repo voice defined by `_internal/authoring/BLOG_WRITING_STYLE.md`.
 4. Keep the writing grounded in lived experience, production trade-offs, failure modes, and operational reality.
-5. When the post comes from a real pain point, open with that pain in concrete terms before broadening into framework or architecture discussion.
+5. Open with the concrete pain and quickly show the practical idea or result, before any broader architecture discussion.
 6. Name the practical reader early. The post should make clear who it is for, not just what it is about.
 7. Prefer concrete examples and earned opinions over trend summaries or generic tutorials.
 8. When source material exists (slides, notes, old reports, evaluations), mine it for concrete operational signals rather than just restating conclusions.
@@ -96,6 +105,7 @@ When useful, also read 1 to 3 relevant existing posts from `content/_posts/` to 
 - Do not add hidden keyword text to the page body for SEO. Prefer visible summaries, honest wording, and structured metadata.
 - Include useful keywords in page metadata and natural prose so the post is discoverable without becoming spammy.
 - Think in impact. A post should surface the non-obvious lesson quickly, then deepen it through story and explanation.
+- Check the visible reading length before delivery and tighten the draft to the 5–7 minute limit. If longer material is essential to the user's explicit request, explain the trade-off and keep the principal article concise.
 - When a line carries the thesis of the post, isolate it. Strong posts usually have 1 to 3 sentences that deserve a real pause from the reader; present those as pull quotes or similarly elevated standalone moments, not as plain body text.
 - When the post compares tools or architectures, be especially wary of familiarity bias. A good comparison should separate "this feels more natural to me" from "this is the better decision for the system."
 - Avoid weak balancing language when the argument can support something clearer:
